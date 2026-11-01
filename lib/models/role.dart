@@ -166,7 +166,7 @@ const Map<RoleId, RoleInfo> kRoleCatalog = {
   RoleId.voleur: RoleInfo(
     id: RoleId.voleur,
     camp: Camp.village,
-    imageAsset: '',
+    imageAsset: 'assets/images/roles/voleur.png',
     fallbackIcon: Icons.swap_horiz,
     accent: AppColors.lantern,
     actsAtNight: true,
@@ -232,7 +232,7 @@ const Map<RoleId, RoleInfo> kRoleCatalog = {
   RoleId.jugeBegue: RoleInfo(
     id: RoleId.jugeBegue,
     camp: Camp.village,
-    imageAsset: '',
+    imageAsset: 'assets/images/roles/juge.png"',
     fallbackIcon: Icons.gavel,
     accent: AppColors.forest,
     actsAtNight: false,
@@ -241,7 +241,7 @@ const Map<RoleId, RoleInfo> kRoleCatalog = {
   RoleId.servanteDevouee: RoleInfo(
     id: RoleId.servanteDevouee,
     camp: Camp.village,
-    imageAsset: '',
+    imageAsset: 'assets/images/roles/servante.png',
     fallbackIcon: Icons.volunteer_activism,
     accent: AppColors.forest,
     actsAtNight: false,
