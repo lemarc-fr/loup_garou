@@ -1,0 +1,54 @@
+# Thiercelieux (Flutter web), servi en HTTP sur loup_garou.lemarc.fr.
+#
+# Bloc à inclure dans le bloc http { } de nginx, par exemple :
+#   include /home/Marc/loup_garou/systemd/nginx.conf.part;
+# Les fichiers sont déposés dans /srv/web/loup_garou (utilisateur web) par
+# .github/workflows/build_web.yml (flutter build web --release --wasm).
+# nginx doit pouvoir les lire.
+
+server {
+    listen 80;
+    listen [::]:80;
+    server_name loup_garou.lemarc.fr;
+
+    root /srv/web/loup_garou;
+    index index.html;
+
+    # Isolation cross-origin : permet au rendu WebAssembly de Flutter
+    # (skwasm) d'utiliser plusieurs threads. Sans ces en-têtes, l'app
+    # marche quand même, en plus lent. Tout est servi par ce site (polices
+    # et sons compris) : rien n'est bloqué par require-corp.
+    # (Placés ici, au niveau server : aucun location ci-dessous n'utilise
+    # add_header, sinon ils ne seraient plus hérités.)
+    add_header Cross-Origin-Opener-Policy "same-origin" always;
+    add_header Cross-Origin-Embedder-Policy "require-corp" always;
+    add_header X-Content-Type-Options "nosniff" always;
+
+    # Types absents des anciens mime.types de nginx.
+    location ~ \.wasm$ {
+        types { application/wasm wasm; }
+        expires 1h;
+    }
+    location ~ \.mjs$ {
+        types { text/javascript mjs; }
+        expires 1h;
+    }
+
+    # Les fichiers qui disent quelle version charger : toujours revalidés,
+    # pour qu'un nouveau déploiement soit pris en compte immédiatement.
+    location ~ ^/(index\.html|flutter_bootstrap\.js|flutter_service_worker\.js|version\.json|manifest\.json)$ {
+        expires -1;
+    }
+
+    # Le reste (main.dart.js, assets, sons, images) : les noms ne changent
+    # pas d'une version à l'autre, cache court.
+    location / {
+        try_files $uri $uri/ /index.html;
+        expires 1h;
+    }
+
+    gzip on;
+    gzip_vary on;
+    gzip_types text/plain text/css application/json application/javascript
+               text/javascript application/wasm image/svg+xml;
+}

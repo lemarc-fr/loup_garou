@@ -35,8 +35,8 @@ jobs:
 
       - name: Send artifacts to server
         run: |
-          ssh -p 18005 Marc@lemarc.fr "rm -rf /home/Marc/Web/loup_garou/*"
-          ssh -p 18005 Marc@lemarc.fr "mkdir -p /home/Marc/Web/loup_garou"
+          ssh -p 18005 web@lemarc.fr "rm -rf /srv/web/loup_garou/*"
+          ssh -p 18005 web@lemarc.fr "mkdir -p /srv/web/loup_garou"
 
           scp -r -P 18005 build/web/. \
-            Marc@lemarc.fr:/home/Marc/Web/loup_garou/
+            web@lemarc.fr:/srv/web/loup_garou/
