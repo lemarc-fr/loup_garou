@@ -1,14 +1,17 @@
-# Thiercelieux (Flutter web), servi en HTTP sur loup_garou.lemarc.fr.
+# Thiercelieux (Flutter web) — https://loup_garou.lemarc.fr
 #
-# Bloc à inclure dans le bloc http { } de nginx, par exemple :
-#   include /home/Marc/loup_garou/systemd/nginx.conf.part;
+# Copié en root dans /etc/nginx/web.d/loup_garou.conf, inclus au niveau http
+# par /etc/nginx/sites-available/tokamac.
+# Pas de ssl_certificate ici : le certificat joker *.lemarc.fr est déclaré
+# globalement dans /etc/nginx/nginx.conf. Le port 80 est redirigé vers
+# https par le default_server de tokamac.
 # Les fichiers sont déposés dans /srv/web/loup_garou (utilisateur web) par
 # .github/workflows/build_web.yml (flutter build web --release --wasm).
 # nginx doit pouvoir les lire.
 
 server {
-    listen 80;
-    listen [::]:80;
+    listen 443 ssl;
+    http2 on;
     server_name loup_garou.lemarc.fr;
 
     root /srv/web/loup_garou;
