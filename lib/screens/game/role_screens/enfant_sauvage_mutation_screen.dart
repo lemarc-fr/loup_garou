@@ -8,6 +8,7 @@ import '../../../theme/app_theme.dart';
 import '../../../widgets/pass_device_gate.dart';
 import '../../../widgets/role_image.dart';
 import 'role_screen_chrome.dart';
+import '../../../widgets/fit_words_text.dart';
 
 class EnfantSauvageMutationScreen extends StatelessWidget {
   const EnfantSauvageMutationScreen({super.key});
@@ -39,6 +40,7 @@ class _EnfantSauvageMutationContent extends StatelessWidget {
     return RoleScreenFrame(
       title: loc.enfantSauvageMutationTitle,
       accent: AppColors.blood,
+      scrollable: true,
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
@@ -52,7 +54,7 @@ class _EnfantSauvageMutationContent extends StatelessWidget {
               children: [
                 const RoleImage(role: RoleId.loupGarou, size: 120),
                 const SizedBox(height: 16),
-                Text(
+                FitWordsText(
                   loc.roleName(RoleId.loupGarou),
                   style: theme.textTheme.displayMedium
                       ?.copyWith(color: context.readable(AppColors.blood)),

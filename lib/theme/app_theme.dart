@@ -148,6 +148,20 @@ class AppTheme {
         .apply(displayColor: base, bodyColor: base);
   }
 
+  /// Curseurs (volumes) discrets : la piste, le rond et le halo par défaut
+  /// de Material écrasent les libellés en 14-16 points posés à côté.
+  static SliderThemeData _sliderTheme() => SliderThemeData(
+        trackHeight: 3,
+        thumbShape: const RoundSliderThumbShape(
+            enabledThumbRadius: 8, elevation: 0, pressedElevation: 0),
+        overlayShape: const RoundSliderOverlayShape(overlayRadius: 16),
+        tickMarkShape: SliderTickMarkShape.noTickMark,
+        // Le pourcentage est déjà écrit à côté du curseur.
+        showValueIndicator: ShowValueIndicator.never,
+        // 40 points de haut : assez pour le saisir au doigt.
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 12),
+      );
+
   /// Thème "nuit" — utilisé pour l'accueil, le setup, les écrans de rôles nocturnes.
   ///
   /// Les deux thèmes sont construits une seule fois : GameMainScreen applique
@@ -215,6 +229,7 @@ class AppTheme {
         ),
       ),
       dividerColor: AppColors.nightLine,
+      sliderTheme: _sliderTheme(),
     );
   }
 
@@ -279,6 +294,7 @@ class AppTheme {
         ),
       ),
       dividerColor: AppColors.ink.withValues(alpha: 0.15),
+      sliderTheme: _sliderTheme(),
     );
   }
 }

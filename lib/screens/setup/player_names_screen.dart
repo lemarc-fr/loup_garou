@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../../providers/game_provider.dart';
 import '../../providers/settings_provider.dart';
 import '../../theme/app_theme.dart';
+import '../../widgets/fit_words_text.dart';
 
 enum _NameError { empty, duplicate }
 
@@ -91,7 +92,7 @@ class _PlayerNamesScreenState extends State<PlayerNamesScreen> {
     final loc = AppLocalizations.of(context)!;
 
     return Scaffold(
-      appBar: AppBar(title: Text(loc.playerNamesTitle)),
+      appBar: AppBar(title: FitWordsText(loc.playerNamesTitle, maxLines: 1, minScale: 0.5)),
       body: SafeArea(
         child: Column(
           children: [

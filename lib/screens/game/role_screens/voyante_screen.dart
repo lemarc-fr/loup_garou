@@ -9,6 +9,7 @@ import '../../../widgets/player_grid_selector.dart';
 import '../../../widgets/role_image.dart';
 import 'role_screen_chrome.dart';
 import '../../../theme/app_theme.dart';
+import '../../../widgets/fit_words_text.dart';
 
 class VoyanteScreen extends StatelessWidget {
   const VoyanteScreen({super.key});
@@ -49,32 +50,41 @@ class _VoyanteContentState extends State<_VoyanteContent> {
         accent: RoleId.voyante.info.accent,
         child: Column(
           children: [
-            RoleInstructionCard(
-              text: loc.voyanteObservedTargetInstruction(target.name),
-              accent: RoleId.voyante.info.accent,
-            ),
-            const SizedBox(height: 20),
-            RoleSectionCard(
-              child: Column(
-                children: [
-                  RoleImage(role: target.role, size: 120),
-                  const SizedBox(height: 16),
-                  Text(
-                    target.name,
-                    style: theme.textTheme.headlineMedium,
-                    textAlign: TextAlign.center,
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    loc.roleName(target.role),
-                    style: theme.textTheme.displayMedium
-                        ?.copyWith(color: context.readable(info.accent)),
-                    textAlign: TextAlign.center,
-                  ),
-                ],
+            // Le contenu défile au besoin ; le bouton reste en bas.
+            Expanded(
+              child: SingleChildScrollView(
+                child: Column(
+                  children: [
+                    RoleInstructionCard(
+                      text: loc.voyanteObservedTargetInstruction(target.name),
+                      accent: RoleId.voyante.info.accent,
+                    ),
+                    const SizedBox(height: 20),
+                    RoleSectionCard(
+                      child: Column(
+                        children: [
+                          RoleImage(role: target.role, size: 120),
+                          const SizedBox(height: 16),
+                          FitWordsText(
+                            target.name,
+                            style: theme.textTheme.headlineMedium,
+                            textAlign: TextAlign.center,
+                          ),
+                          const SizedBox(height: 8),
+                          FitWordsText(
+                            loc.roleName(target.role),
+                            style: theme.textTheme.displayMedium
+                                ?.copyWith(color: context.readable(info.accent)),
+                            textAlign: TextAlign.center,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
-            const Spacer(),
+            const SizedBox(height: 12),
             SizedBox(
               width: double.infinity,
               child: ElevatedButton(

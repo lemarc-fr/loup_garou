@@ -34,6 +34,7 @@ class _EnfantSauvageCheckContent extends StatelessWidget {
     return RoleScreenFrame(
       title: loc.enfantSauvageTitle,
       accent: info.accent,
+      scrollable: true,
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [

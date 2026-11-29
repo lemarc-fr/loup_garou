@@ -4,6 +4,8 @@ import 'package:provider/provider.dart';
 import '../../providers/game_provider.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/vote_mode_chooser.dart';
+import '../../widgets/fill_or_scroll.dart';
+import '../../widgets/fit_words_text.dart';
 
 class MayorElectionExplainScreen extends StatefulWidget {
   const MayorElectionExplainScreen({super.key});
@@ -39,43 +41,51 @@ class _MayorElectionExplainScreenState extends State<MayorElectionExplainScreen>
     final gp = context.read<GameProvider>();
     final theme = Theme.of(context);
     final loc = AppLocalizations.of(context)!;
+    final gutter = screenGutter(context, regular: 28);
     return Scaffold(
       body: SafeArea(
-        child: Center(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.all(28),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                ScaleTransition(
-                  scale: _scale,
-                  child: Container(
-                    padding: const EdgeInsets.all(20),
-                    decoration: const BoxDecoration(
-                      color: AppColors.lantern,
-                      shape: BoxShape.circle,
+        child: Padding(
+          padding: EdgeInsets.fromLTRB(gutter, 0, gutter, 20),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Expanded(
+                child: FillOrScroll(
+                  padding: const EdgeInsets.symmetric(vertical: 16),
+                  children: [
+                    ScaleTransition(
+                      scale: _scale,
+                      child: Container(
+                        padding: const EdgeInsets.all(20),
+                        decoration: const BoxDecoration(
+                          color: AppColors.lantern,
+                          shape: BoxShape.circle,
+                        ),
+                        child: Image.asset(
+                            'assets/images/roles/mayor_insign.png',
+                            width: 96,
+                            height: 96),
+                      ),
                     ),
-                    child: Image.asset('assets/images/roles/mayor_insign.png',
-                        width: 96, height: 96),
-                  ),
+                    const SizedBox(height: 28),
+                    FitWordsText(
+                      loc.mayorElectionExplainText,
+                      style: theme.textTheme.headlineMedium,
+                      textAlign: TextAlign.center,
+                    ),
+                    const SizedBox(height: 12),
+                    Text(
+                      loc.mayorElectionDoubleVoiceExplain,
+                      style: theme.textTheme.bodyLarge,
+                      textAlign: TextAlign.center,
+                    ),
+                  ],
                 ),
-                const SizedBox(height: 28),
-                Text(
-                  loc.mayorElectionExplainText,
-                  style: theme.textTheme.headlineMedium,
-                  textAlign: TextAlign.center,
-                ),
-                const SizedBox(height: 12),
-                Text(
-                  loc.mayorElectionDoubleVoiceExplain,
-                  style: theme.textTheme.bodyLarge,
-                  textAlign: TextAlign.center,
-                ),
-                const SizedBox(height: 32),
-                // Sous l'insigne : le choix du mode de vote lance l'élection.
-                VoteModeChooser(onChosen: gp.confirmMayorElectionExplain),
-              ],
-            ),
+              ),
+              const SizedBox(height: 12),
+              // Le choix du mode de vote lance l'élection.
+              VoteModeChooser(onChosen: gp.confirmMayorElectionExplain),
+            ],
           ),
         ),
       ),

@@ -13,6 +13,7 @@ import '../../../widgets/countdown_button.dart';
 import '../../../widgets/pass_device_gate.dart';
 import '../../../widgets/role_image.dart';
 import 'role_screen_chrome.dart';
+import '../../../widgets/fill_or_scroll.dart';
 
 /// « Faux tour » (voir GameState.isFakeTurn) : un rôle qui n'a plus rien à
 /// faire est quand même appelé, comme le ferait un vrai meneur. Le
@@ -98,14 +99,20 @@ class _FakeTurnContentState extends State<_FakeTurnContent> {
       accent: accent,
       child: Column(
         children: [
-          const Spacer(),
-          RoleImage(role: widget.role, size: 120),
-          const SizedBox(height: 24),
-          Text(reason,
-              style: theme.textTheme.titleLarge, textAlign: TextAlign.center),
-          const SizedBox(height: 16),
-          RoleInstructionCard(text: loc.fakeTurnInstruction, accent: accent),
-          const Spacer(),
+          Expanded(
+            child: FillOrScroll(
+              padding: const EdgeInsets.symmetric(vertical: 12),
+              children: [
+                RoleImage(role: widget.role, size: 120),
+                const SizedBox(height: 24),
+                Text(reason,
+                    style: theme.textTheme.titleLarge, textAlign: TextAlign.center),
+                const SizedBox(height: 16),
+                RoleInstructionCard(text: loc.fakeTurnInstruction, accent: accent),
+              ],
+            ),
+          ),
+          const SizedBox(height: 12),
           SizedBox(
             width: double.infinity,
             child: CountdownButton(

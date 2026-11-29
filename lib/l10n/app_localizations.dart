@@ -1511,7 +1511,7 @@ abstract class AppLocalizations {
   /// Explication avant le vote de l'élection du maire
   ///
   /// In fr, this message translates to:
-  /// **'Vous allez élire le Capitaine'**
+  /// **'Vous allez élire le maire'**
   String get mayorElectionExplainText;
 
   /// Titre du vote du maire
@@ -2342,35 +2342,17 @@ abstract class AppLocalizations {
   /// **'Sa voix comptera double lors des votes du village.'**
   String get mayorElectionDoubleVoiceExplain;
 
-  /// Question avant un vote : collectif ou secret
-  ///
-  /// In fr, this message translates to:
-  /// **'Comment voulez-vous voter ?'**
-  String get voteModeQuestion;
-
   /// Choix du vote collectif
   ///
   /// In fr, this message translates to:
-  /// **'Vote collectif'**
+  /// **'Voter à main levée'**
   String get voteModeCollectiveButton;
-
-  /// Explication du vote collectif
-  ///
-  /// In fr, this message translates to:
-  /// **'Tout le monde vote en même temps, à voix haute ou à main levée.'**
-  String get voteModeCollectiveHint;
 
   /// Choix du vote secret
   ///
   /// In fr, this message translates to:
-  /// **'Vote secret'**
+  /// **'Voter en secret'**
   String get voteModeSecretButton;
-
-  /// Explication du vote secret
-  ///
-  /// In fr, this message translates to:
-  /// **'Le téléphone passe de main en main, chacun vote en secret.'**
-  String get voteModeSecretHint;
 
   /// Instruction du vote collectif pour le maire
   ///

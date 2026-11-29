@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../../providers/game_provider.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/player_grid_selector.dart';
+import '../../widgets/fit_words_text.dart';
 
 /// Le maire vient de mourir, quelle qu'en soit la cause (nuit ou vote).
 /// Avant de rendre son dernier souffle, il désigne son successeur — pas de
@@ -22,7 +23,7 @@ class MayorSuccessionScreen extends StatelessWidget {
     final loc = AppLocalizations.of(context)!;
 
     return Scaffold(
-      appBar: AppBar(title: Text(loc.mayorSuccessionTitle)),
+      appBar: AppBar(title: FitWordsText(loc.mayorSuccessionTitle, maxLines: 1, minScale: 0.5)),
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(24),

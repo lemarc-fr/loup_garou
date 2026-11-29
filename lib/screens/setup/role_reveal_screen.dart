@@ -7,6 +7,7 @@ import '../../theme/app_theme.dart';
 import '../../widgets/pass_device_gate.dart';
 import '../../widgets/role_image.dart';
 import '../../models/role.dart';
+import '../../widgets/fit_words_text.dart';
 
 class RoleRevealScreen extends StatelessWidget {
   const RoleRevealScreen({super.key});
@@ -66,7 +67,7 @@ class _RevealContent extends StatelessWidget {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         if (!gp.revealCardVisible) ...[
-                          Text(player.name,
+                          FitWordsText(player.name,
                               style: theme.textTheme.displayMedium,
                               textAlign: TextAlign.center),
                           const SizedBox(height: 24),
@@ -82,7 +83,7 @@ class _RevealContent extends StatelessWidget {
                         ] else ...[
                           RoleImage(role: player.role, size: 140),
                           const SizedBox(height: 20),
-                          Text(loc.roleName(player.role),
+                          FitWordsText(loc.roleName(player.role),
                               style: theme.textTheme.displayMedium
                                   ?.copyWith(color: context.readable(info.accent)),
                               textAlign: TextAlign.center),

@@ -9,6 +9,7 @@ import '../../../widgets/pass_device_gate.dart';
 import '../../../widgets/role_image.dart';
 import 'role_screen_chrome.dart';
 import '../../../theme/app_theme.dart';
+import '../../../widgets/fit_words_text.dart';
 
 class ServanteDevoueeScreen extends StatelessWidget {
   const ServanteDevoueeScreen({super.key});
@@ -58,6 +59,7 @@ class _ServanteDevoueeContent extends StatelessWidget {
     return RoleScreenFrame(
       title: loc.servanteDevoueeTitle,
       accent: RoleId.servanteDevouee.info.accent,
+      scrollable: true,
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
@@ -71,7 +73,7 @@ class _ServanteDevoueeContent extends StatelessWidget {
               children: [
                 RoleImage(role: offered.role, size: 100),
                 const SizedBox(height: 16),
-                Text(
+                FitWordsText(
                   loc.roleName(offered.role),
                   style: theme.textTheme.displayMedium
                       ?.copyWith(color: context.readable(info.accent)),

@@ -7,6 +7,8 @@ import '../../providers/game_provider.dart';
 import '../../providers/settings_provider.dart' show SettingsProvider;
 import '../../theme/app_theme.dart';
 import '../../widgets/confirm.dart';
+import '../../widgets/fill_or_scroll.dart';
+import '../../widgets/fit_words_text.dart';
 
 /// Nom de chaque langue disponible, écrit dans cette langue (on doit
 /// pouvoir retrouver la sienne même si l'app est dans une langue qu'on ne
@@ -39,12 +41,14 @@ class GameSettingsScreen extends StatelessWidget {
     final loc = AppLocalizations.of(context)!;
 
     return Scaffold(
-      appBar: AppBar(title: Text(loc.gameSettingsTitle)),
+      appBar: AppBar(title: FitWordsText(loc.gameSettingsTitle, maxLines: 1, minScale: 0.5)),
       body: SafeArea(
         child: !sp.loaded
             ? const Center(child: CircularProgressIndicator())
             : ListView(
-                padding: const EdgeInsets.all(16),
+                padding: EdgeInsets.symmetric(
+                    horizontal: screenGutter(context, regular: 16, compact: 10),
+                    vertical: 16),
                 children: [
                   if (inGame) ...[
                     const _ChangeCounter(),
@@ -239,7 +243,7 @@ class _RuleCategoryCard extends StatelessWidget {
         childrenPadding: const EdgeInsets.only(bottom: 6),
         children: [
           for (final def in definitions)
-            SwitchListTile(
+            SettingSwitchTile(
               value: sp.get(def.id),
               onChanged: (v) => _onChanged(context, def, v),
               title: Text.rich(
@@ -261,11 +265,7 @@ class _RuleCategoryCard extends StatelessWidget {
                 style: theme.textTheme.bodyLarge
                     ?.copyWith(fontWeight: FontWeight.w600),
               ),
-              subtitle: Padding(
-                padding: const EdgeInsets.only(top: 4),
-                child: Text(loc.settingDescription(def.id),
-                    style: theme.textTheme.bodyMedium),
-              ),
+              description: loc.settingDescription(def.id),
             ),
         ],
       ),
@@ -312,16 +312,20 @@ class _LanguageCard extends StatelessWidget {
                 showSelectedIcon: false,
                 segments: [
                   // Libellé court, sans icône : il tient sur une ligne.
+                  // Sur un écran étroit, le libellé rétrécit plutôt que d'être
+                  // coupé (« Télépho... »).
                   ButtonSegment(
                     value: _system,
-                    label: Text(loc.settingsLanguageSystemShort,
-                        maxLines: 1, softWrap: false),
+                    label: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(loc.settingsLanguageSystemShort)),
                   ),
                   for (final entry in _languageNames.entries)
                     if (supported.contains(entry.key))
                       ButtonSegment(
                         value: entry.key,
-                        label: Text(entry.value, maxLines: 1, softWrap: false),
+                        label: FittedBox(
+                            fit: BoxFit.scaleDown, child: Text(entry.value)),
                       ),
                 ],
                 selected: {sp.locale?.languageCode ?? _system},
@@ -356,15 +360,12 @@ class _SoundCard extends StatelessWidget {
       required String label,
       required String description,
     }) =>
-        SwitchListTile(
+        SettingSwitchTile(
           value: value,
           onChanged: onChanged,
-          secondary: Icon(icon, color: AppColors.lantern),
+          icon: icon,
           title: Text(label, style: theme.textTheme.titleMedium),
-          subtitle: Padding(
-            padding: const EdgeInsets.only(top: 4),
-            child: Text(description, style: theme.textTheme.bodyMedium),
-          ),
+          description: description,
         );
 
     return Card(
@@ -394,7 +395,7 @@ class _SoundCard extends StatelessWidget {
               onChanged: sp.setMusicVolume,
               onChangeEnd: (_) => sp.saveSound(),
             ),
-            const Divider(indent: 16, endIndent: 16, height: 24),
+            const Divider(indent: 16, endIndent: 16, height: 20),
             _VolumeSlider(
               label: loc.settingsSoundSfxVolumeLabel,
               description: loc.settingsSoundSfxDescription,
@@ -433,38 +434,130 @@ class _VolumeSlider extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final percent = '${(value * 100).round()} %';
+    final muted = theme.textTheme.bodyMedium?.color?.withValues(alpha: 0.75);
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 4, 16, 0),
-      child: Column(
+      padding: const EdgeInsets.fromLTRB(16, 6, 16, 0),
+      child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            children: [
-              Icon(icon, color: AppColors.lantern),
-              const SizedBox(width: 16),
-              Expanded(
-                child: Text(label, style: theme.textTheme.titleMedium),
-              ),
-              Text(percent, style: theme.textTheme.bodyMedium),
-            ],
-          ),
-          if (description != null)
-            Padding(
-              padding: const EdgeInsets.only(left: 40, top: 4),
-              child: Text(description!, style: theme.textTheme.bodyMedium),
-            ),
-          Padding(
-            padding: const EdgeInsets.only(left: 24),
-            child: Slider(
-              value: value,
-              divisions: 20,
-              label: percent,
-              semanticFormatterCallback: (_) => percent,
-              onChanged: enabled ? onChanged : null,
-              onChangeEnd: onChangeEnd,
+          Icon(icon, color: AppColors.lantern),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.baseline,
+                  textBaseline: TextBaseline.alphabetic,
+                  children: [
+                    Expanded(
+                      child: Text(label, style: theme.textTheme.titleMedium),
+                    ),
+                    Text(percent,
+                        style: theme.textTheme.bodyMedium?.copyWith(
+                            fontFeatures: const [FontFeature.tabularFigures()])),
+                  ],
+                ),
+                if (description != null)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 4),
+                    child: Text(description!,
+                        style:
+                            theme.textTheme.bodyMedium?.copyWith(color: muted)),
+                  ),
+                // Piste alignée sur le texte au-dessus (sans marge
+                // latérale) ; le rond déborde un peu aux extrémités.
+                Slider(
+                  value: value,
+                  divisions: 20,
+                  padding: const EdgeInsets.symmetric(vertical: 12),
+                  semanticFormatterCallback: (_) => percent,
+                  onChanged: enabled ? onChanged : null,
+                  onChangeEnd: onChangeEnd,
+                ),
+              ],
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// Un réglage à interrupteur : titre et interrupteur sur la même ligne, la
+/// description en dessous sur toute la largeur. (Dans un SwitchListTile, la
+/// description reste coincée à gauche de l'interrupteur : sur un petit
+/// téléphone, elle s'étirait sur dix lignes de trois mots.)
+class SettingSwitchTile extends StatelessWidget {
+  final bool value;
+  final ValueChanged<bool> onChanged;
+  final Widget title;
+  final String description;
+  final IconData? icon;
+
+  const SettingSwitchTile({
+    super.key,
+    required this.value,
+    required this.onChanged,
+    required this.title,
+    required this.description,
+    this.icon,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final muted = theme.textTheme.bodyMedium?.color?.withValues(alpha: 0.75);
+    return MergeSemantics(
+      child: InkWell(
+        onTap: () => onChanged(!value),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(16, 10, 12, 12),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              if (icon != null) ...[
+                Padding(
+                  padding: const EdgeInsets.only(top: 4),
+                  child: Icon(icon, color: AppColors.lantern),
+                ),
+                const SizedBox(width: 14),
+              ],
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Expanded(child: title),
+                        const SizedBox(width: 8),
+                        // Interrupteur Material réduit aux trois quarts :
+                        // à sa taille normale (52 × 32), il écrasait les
+                        // libellés. Toute la ligne reste cliquable.
+                        SizedBox(
+                          width: 39,
+                          height: 24,
+                          child: FittedBox(
+                            child: Switch(
+                              value: value,
+                              onChanged: onChanged,
+                              materialTapTargetSize:
+                                  MaterialTapTargetSize.shrinkWrap,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 2),
+                    Text(description,
+                        style:
+                            theme.textTheme.bodyMedium?.copyWith(color: muted)),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }

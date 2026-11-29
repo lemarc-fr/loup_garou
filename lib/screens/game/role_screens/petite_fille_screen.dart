@@ -34,6 +34,7 @@ class _PetiteFilleContent extends StatelessWidget {
     return RoleScreenFrame(
       title: loc.petiteFilleTitle,
       accent: RoleId.petiteFille.info.accent,
+      scrollable: true,
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [

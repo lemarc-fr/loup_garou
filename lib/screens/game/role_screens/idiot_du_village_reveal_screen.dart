@@ -8,6 +8,7 @@ import '../../../providers/game_provider.dart';
 import '../../../widgets/role_image.dart';
 import 'role_screen_chrome.dart';
 import '../../../theme/app_theme.dart';
+import '../../../widgets/fit_words_text.dart';
 
 class IdiotDuVillageRevealScreen extends StatelessWidget {
   const IdiotDuVillageRevealScreen({super.key});
@@ -24,6 +25,7 @@ class IdiotDuVillageRevealScreen extends StatelessWidget {
     return RoleScreenFrame(
       title: loc.idiotDuVillageRevealTitle,
       accent: info.accent,
+      scrollable: true,
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
@@ -37,7 +39,7 @@ class IdiotDuVillageRevealScreen extends StatelessWidget {
               children: [
                 RoleImage(role: idiot.role, size: 120),
                 const SizedBox(height: 16),
-                Text(
+                FitWordsText(
                   loc.roleName(idiot.role),
                   style:
                       theme.textTheme.displayMedium

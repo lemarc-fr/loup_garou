@@ -8,6 +8,8 @@ import '../../theme/app_theme.dart';
 import '../../widgets/role_image.dart';
 import '../stats/stats_screen.dart';
 import '../../models/role.dart';
+import '../../widgets/fill_or_scroll.dart';
+import '../../widgets/fit_words_text.dart';
 
 class EndGameScreen extends StatefulWidget {
   const EndGameScreen({super.key});
@@ -59,25 +61,29 @@ class _EndGameScreenState extends State<EndGameScreen> {
     final winners = result.winningPlayerIds.map(state.byId).toList();
 
     return Scaffold(
-      appBar: AppBar(title: Text(loc.endGameTitle)),
+      appBar: AppBar(title: FitWordsText(loc.endGameTitle, maxLines: 1, minScale: 0.5)),
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.all(24),
+          padding: EdgeInsets.fromLTRB(
+              screenGutter(context), 0, screenGutter(context), 20),
           child: Column(
             children: [
-              const SizedBox(height: 12),
-              Icon(Icons.emoji_events,
-                  size: 72, color: context.readableIcon(AppColors.lantern)),
-              const SizedBox(height: 20),
-              Text(
-                _winnerLabel(loc, result.winner),
-                style: theme.textTheme.displayMedium,
-                textAlign: TextAlign.center,
-              ),
-              const SizedBox(height: 24),
+              // Le titre défile avec la liste des joueurs : sur un petit
+              // écran, elle garde ainsi presque toute la hauteur.
               Expanded(
                 child: ListView(
+                  padding: const EdgeInsets.only(top: 24, bottom: 12),
                   children: [
+                    Icon(Icons.emoji_events,
+                        size: 72,
+                        color: context.readableIcon(AppColors.lantern)),
+                    const SizedBox(height: 20),
+                    FitWordsText(
+                      _winnerLabel(loc, result.winner),
+                      style: theme.textTheme.displayMedium,
+                      textAlign: TextAlign.center,
+                    ),
+                    const SizedBox(height: 24),
                     for (final p in state.players)
                       Card(
                         child: ListTile(
@@ -99,6 +105,7 @@ class _EndGameScreenState extends State<EndGameScreen> {
                   ],
                 ),
               ),
+              const SizedBox(height: 12),
               SizedBox(
                 width: double.infinity,
                 child: ElevatedButton.icon(

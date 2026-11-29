@@ -7,6 +7,7 @@ import '../../providers/stats_provider.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/confirm.dart';
 import '../../widgets/role_image.dart';
+import '../../widgets/fit_words_text.dart';
 
 class StatsScreen extends StatelessWidget {
   const StatsScreen({super.key});
@@ -20,7 +21,7 @@ class StatsScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(loc.statsTitle),
+        title: FitWordsText(loc.statsTitle, maxLines: 1, minScale: 0.5),
         actions: [
           if (stats.isNotEmpty)
             IconButton(

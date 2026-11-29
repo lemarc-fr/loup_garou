@@ -35,6 +35,7 @@ class _InfectPereDesLoupsContent extends StatelessWidget {
     return RoleScreenFrame(
       title: loc.infectPereDesLoupsTitle,
       accent: RoleId.infectPereDesLoups.info.accent,
+      scrollable: true,
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [

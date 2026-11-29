@@ -6,6 +6,8 @@ import '../../models/role.dart';
 import '../../providers/game_provider.dart';
 import '../../providers/settings_provider.dart';
 import '../../theme/app_theme.dart';
+import '../../widgets/fill_or_scroll.dart';
+import '../../widgets/fit_words_text.dart';
 import '../../widgets/role_image.dart';
 import '../settings/game_settings_screen.dart';
 
@@ -55,7 +57,7 @@ class RoleSelectionScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(loc.roleSelectionTitle),
+        title: FitWordsText(loc.roleSelectionTitle, maxLines: 1, minScale: 0.5),
         actions: [
           IconButton(
             icon: const Icon(Icons.settings_outlined),
@@ -79,7 +81,8 @@ class RoleSelectionScreen extends StatelessWidget {
         child: Column(
           children: [
             Padding(
-              padding: const EdgeInsets.fromLTRB(24, 8, 24, 8),
+              padding: EdgeInsets.fromLTRB(
+                  screenGutter(context), 8, screenGutter(context), 8),
               child: Column(
                 children: [
                   Text(
@@ -87,9 +90,10 @@ class RoleSelectionScreen extends StatelessWidget {
                         '${config.hasVoleur ? loc.roleSelectionVoleurExtraCards : ''}',
                     style: theme.textTheme.bodyMedium?.copyWith(
                         color: AppColors.moonlight.withValues(alpha: 0.7)),
+                    textAlign: TextAlign.center,
                   ),
                   const SizedBox(height: 4),
-                  Text(
+                  FitWordsText(
                     remaining < 0
                         ? loc.roleSelectionTooManyRoles(remaining.abs())
                         : loc.roleSelectionAutoVillagers(remaining),
@@ -97,6 +101,7 @@ class RoleSelectionScreen extends StatelessWidget {
                       color: context.readable(
                           remaining < 0 ? AppColors.blood : AppColors.forest),
                     ),
+                    textAlign: TextAlign.center,
                   ),
                 ],
               ),
@@ -104,7 +109,9 @@ class RoleSelectionScreen extends StatelessWidget {
             const Divider(height: 1),
             Expanded(
               child: ListView.separated(
-                padding: const EdgeInsets.all(16),
+                padding: EdgeInsets.symmetric(
+                    horizontal: screenGutter(context, regular: 16, compact: 10),
+                    vertical: 12),
                 itemCount: adjustableOrder.length + (randomLoversMode ? 1 : 0),
                 separatorBuilder: (_, __) => const SizedBox(height: 10),
                 itemBuilder: (context, index) {
@@ -126,66 +133,28 @@ class RoleSelectionScreen extends StatelessWidget {
                   }
                   final role = adjustableOrder[index];
                   final count = config.roleCounts[role] ?? 0;
-                  final info = role.info;
-                  return Card(
-                    child: Padding(
-                      padding: const EdgeInsets.all(12),
-                      child: Row(
-                        children: [
-                          RoleImage(role: role, size: 52),
-                          const SizedBox(width: 14),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(loc.roleName(role),
-                                    style: theme.textTheme.titleLarge),
-                                const SizedBox(height: 2),
-                                Text(
-                                  loc.roleDescription(role),
-                                  style: theme.textTheme.bodyMedium?.copyWith(
-                                      color: AppColors.moonlight
-                                          .withValues(alpha: 0.65)),
-                                  maxLines: 2,
-                                  overflow: TextOverflow.ellipsis,
-                                ),
-                              ],
-                            ),
-                          ),
-                          const SizedBox(width: 8),
-                          IconButton.filledTonal(
-                            onPressed: count > 0
-                                ? () {
-                              gp.incrementRole(role, by: -1);
-                              gp.recomputeVillagers();
-                            }
-                                : null,
-                            icon: const Icon(Icons.remove),
-                          ),
-                          SizedBox(
-                            width: 32,
-                            child: Text('$count',
-                                textAlign: TextAlign.center,
-                                style: theme.textTheme.titleLarge),
-                          ),
-                          IconButton.filledTonal(
-                            onPressed: (info.unique && count >= 1)
-                                ? null
-                                : () {
-                              gp.incrementRole(role, by: 1);
-                              gp.recomputeVillagers();
-                            },
-                            icon: const Icon(Icons.add),
-                          ),
-                        ],
-                      ),
-                    ),
+                  return _RoleCountCard(
+                    role: role,
+                    count: count,
+                    onRemove: count > 0
+                        ? () {
+                            gp.incrementRole(role, by: -1);
+                            gp.recomputeVillagers();
+                          }
+                        : null,
+                    onAdd: (role.info.unique && count >= 1)
+                        ? null
+                        : () {
+                            gp.incrementRole(role, by: 1);
+                            gp.recomputeVillagers();
+                          },
                   );
                 },
               ),
             ),
             Padding(
-              padding: const EdgeInsets.all(20),
+              padding: EdgeInsets.fromLTRB(screenGutter(context, regular: 20),
+                  12, screenGutter(context, regular: 20), 16),
               child: SizedBox(
                 width: double.infinity,
                 child: ElevatedButton(
@@ -196,6 +165,105 @@ class RoleSelectionScreen extends StatelessWidget {
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+/// Un rôle de la répartition : son nom et le nombre de cartes sur la
+/// première ligne, sa description complète en dessous, sur toute la
+/// largeur de la carte. Les boutons -/+ ne prennent ainsi la place que
+/// d'une ligne, et le nom reste lisible même sur un écran de 320 points.
+class _RoleCountCard extends StatelessWidget {
+  final RoleId role;
+  final int count;
+  final VoidCallback? onAdd;
+  final VoidCallback? onRemove;
+
+  const _RoleCountCard({
+    required this.role,
+    required this.count,
+    required this.onAdd,
+    required this.onRemove,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final loc = AppLocalizations.of(context)!;
+    final narrow = isNarrowScreen(context);
+
+    return Card(
+      child: Padding(
+        padding: EdgeInsets.fromLTRB(narrow ? 10 : 12, 10, 8, 12),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            RoleImage(role: role, size: narrow ? 40 : 48),
+            SizedBox(width: narrow ? 10 : 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  ConstrainedBox(
+                    // Le nom est centré sur la hauteur de l'image.
+                    constraints: BoxConstraints(minHeight: narrow ? 40 : 48),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: FitWordsText(
+                            loc.roleName(role),
+                            style: theme.textTheme.titleLarge?.copyWith(
+                                fontSize: narrow ? 16 : 18, height: 1.2),
+                          ),
+                        ),
+                        const SizedBox(width: 4),
+                        _StepButton(icon: Icons.remove, onPressed: onRemove),
+                        SizedBox(
+                          width: 28,
+                          child: Text('$count',
+                              textAlign: TextAlign.center,
+                              style: theme.textTheme.titleLarge),
+                        ),
+                        _StepButton(icon: Icons.add, onPressed: onAdd),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  Padding(
+                    padding: const EdgeInsets.only(right: 4),
+                    child: Text(
+                      loc.roleDescription(role),
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                          color: AppColors.moonlight.withValues(alpha: 0.72)),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _StepButton extends StatelessWidget {
+  final IconData icon;
+  final VoidCallback? onPressed;
+
+  const _StepButton({required this.icon, required this.onPressed});
+
+  @override
+  Widget build(BuildContext context) {
+    return IconButton.filledTonal(
+      onPressed: onPressed,
+      icon: Icon(icon, size: 20),
+      style: IconButton.styleFrom(
+        minimumSize: const Size.square(40),
+        maximumSize: const Size.square(40),
+        padding: EdgeInsets.zero,
+        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
       ),
     );
   }

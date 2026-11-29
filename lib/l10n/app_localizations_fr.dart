@@ -834,7 +834,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get endGameReturnHomeButton => 'Retour à l\'accueil';
 
   @override
-  String get mayorElectionExplainText => 'Vous allez élire le Capitaine';
+  String get mayorElectionExplainText => 'Vous allez élire le maire';
 
   @override
   String get mayorElectionTitle => 'Élection du maire';
@@ -1343,21 +1343,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Sa voix comptera double lors des votes du village.';
 
   @override
-  String get voteModeQuestion => 'Comment voulez-vous voter ?';
+  String get voteModeCollectiveButton => 'Voter à main levée';
 
   @override
-  String get voteModeCollectiveButton => 'Vote collectif';
-
-  @override
-  String get voteModeCollectiveHint =>
-      'Tout le monde vote en même temps, à voix haute ou à main levée.';
-
-  @override
-  String get voteModeSecretButton => 'Vote secret';
-
-  @override
-  String get voteModeSecretHint =>
-      'Le téléphone passe de main en main, chacun vote en secret.';
+  String get voteModeSecretButton => 'Voter en secret';
 
   @override
   String get collectiveVoteMayorInstruction =>

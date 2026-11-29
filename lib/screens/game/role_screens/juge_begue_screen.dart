@@ -40,6 +40,7 @@ class _JugeBegueContent extends StatelessWidget {
     return RoleScreenFrame(
       title: loc.jugeBegueTitle,
       accent: info.accent,
+      scrollable: true,
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [

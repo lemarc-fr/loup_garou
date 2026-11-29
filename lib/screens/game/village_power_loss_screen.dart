@@ -8,6 +8,8 @@ import '../../providers/game_provider.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/pass_device_gate.dart';
 import '../../widgets/role_image.dart';
+import '../../widgets/fill_or_scroll.dart';
+import '../../widgets/fit_words_text.dart';
 
 /// Le village a fait pendre l'Ancien par erreur : tous les villageois à
 /// pouvoir perdent leur don pour le reste de la partie.
@@ -108,86 +110,92 @@ class _PowerLossPrivateScreen extends StatelessWidget {
     final loc = AppLocalizations.of(context)!;
 
     return Scaffold(
-      appBar: AppBar(title: Text(loc.powerLossTitle)),
+      appBar: AppBar(title: FitWordsText(loc.powerLossTitle, maxLines: 1, minScale: 0.5)),
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.all(24),
+          padding: EdgeInsets.all(screenGutter(context)),
           child: Column(
             children: [
               LinearProgressIndicator(value: (index + 1) / total),
               const SizedBox(height: 8),
               Text(loc.powerLossPlayerCount(index + 1, total),
                   style: theme.textTheme.bodyMedium),
-              const Spacer(),
-              Icon(Icons.auto_awesome_outlined,
-                  size: 56, color: context.readableIcon(AppColors.blood)),
-              const SizedBox(height: 16),
-              Text(
-                loc.powerLossAncienHangedHeadline,
-                style: theme.textTheme.headlineMedium,
-                textAlign: TextAlign.center,
+              Expanded(
+                child: FillOrScroll(
+                  padding: const EdgeInsets.symmetric(vertical: 16),
+                  children: [
+                  Icon(Icons.auto_awesome_outlined,
+                      size: 56, color: context.readableIcon(AppColors.blood)),
+                  const SizedBox(height: 16),
+                  FitWordsText(
+                    loc.powerLossAncienHangedHeadline,
+                    style: theme.textTheme.headlineMedium,
+                    textAlign: TextAlign.center,
+                  ),
+                  const SizedBox(height: 20),
+                  if (reallyLost) ...[
+                    Text(
+                      loc.powerLossReallyLostNotice,
+                      style: theme.textTheme.bodyLarge,
+                      textAlign: TextAlign.center,
+                    ),
+                    const SizedBox(height: 16),
+                    RoleImage(role: lostRole!, size: 96),
+                    const SizedBox(height: 12),
+                    FitWordsText(
+                      loc.roleName(lostRole!),
+                      style: theme.textTheme.displayMedium
+                          ?.copyWith(color: context.readable(lostRole!.info.accent)),
+                      textAlign: TextAlign.center,
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      loc.powerLossNowSimpleVillageois,
+                      style: theme.textTheme.bodyMedium,
+                      textAlign: TextAlign.center,
+                    ),
+                  ] else ...[
+                    Text(
+                      loc.powerLossFakeGiftNotice,
+                      style: theme.textTheme.bodyLarge,
+                      textAlign: TextAlign.center,
+                    ),
+                    const SizedBox(height: 16),
+                    Icon(Icons.bedtime,
+                        size: 96,
+                        color: theme.colorScheme.onSurface.withValues(alpha: 0.6)),
+                    const SizedBox(height: 12),
+                    FitWordsText(
+                      loc.powerLossFakeGiftName,
+                      style: theme.textTheme.displayMedium,
+                      textAlign: TextAlign.center,
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      loc.powerLossFakeGiftUseless,
+                      style: theme.textTheme.bodyMedium,
+                      textAlign: TextAlign.center,
+                    ),
+                  ],
+                  const SizedBox(height: 20),
+                  Container(
+                    width: double.infinity,
+                    padding:
+                    const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                    decoration: BoxDecoration(
+                      color: AppColors.blood.withValues(alpha: 0.12),
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: Text(
+                      loc.powerLossKeepSecretWarning,
+                      style: theme.textTheme.bodyMedium,
+                      textAlign: TextAlign.center,
+                    ),
+                  ),
+                  ],
+                ),
               ),
-              const SizedBox(height: 20),
-              if (reallyLost) ...[
-                Text(
-                  loc.powerLossReallyLostNotice,
-                  style: theme.textTheme.bodyLarge,
-                  textAlign: TextAlign.center,
-                ),
-                const SizedBox(height: 16),
-                RoleImage(role: lostRole!, size: 96),
-                const SizedBox(height: 12),
-                Text(
-                  loc.roleName(lostRole!),
-                  style: theme.textTheme.displayMedium
-                      ?.copyWith(color: context.readable(lostRole!.info.accent)),
-                  textAlign: TextAlign.center,
-                ),
-                const SizedBox(height: 8),
-                Text(
-                  loc.powerLossNowSimpleVillageois,
-                  style: theme.textTheme.bodyMedium,
-                  textAlign: TextAlign.center,
-                ),
-              ] else ...[
-                Text(
-                  loc.powerLossFakeGiftNotice,
-                  style: theme.textTheme.bodyLarge,
-                  textAlign: TextAlign.center,
-                ),
-                const SizedBox(height: 16),
-                Icon(Icons.bedtime,
-                    size: 96,
-                    color: theme.colorScheme.onSurface.withValues(alpha: 0.6)),
-                const SizedBox(height: 12),
-                Text(
-                  loc.powerLossFakeGiftName,
-                  style: theme.textTheme.displayMedium,
-                  textAlign: TextAlign.center,
-                ),
-                const SizedBox(height: 8),
-                Text(
-                  loc.powerLossFakeGiftUseless,
-                  style: theme.textTheme.bodyMedium,
-                  textAlign: TextAlign.center,
-                ),
-              ],
-              const SizedBox(height: 20),
-              Container(
-                width: double.infinity,
-                padding:
-                const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-                decoration: BoxDecoration(
-                  color: AppColors.blood.withValues(alpha: 0.12),
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: Text(
-                  loc.powerLossKeepSecretWarning,
-                  style: theme.textTheme.bodyMedium,
-                  textAlign: TextAlign.center,
-                ),
-              ),
-              const Spacer(),
+              const SizedBox(height: 12),
               SizedBox(
                 width: double.infinity,
                 child: ElevatedButton(
@@ -217,37 +225,34 @@ class _PublicPowerLossAnnouncement extends StatelessWidget {
     final loc = AppLocalizations.of(context)!;
 
     return Scaffold(
-      appBar: AppBar(title: Text(loc.powerLossTitle)),
+      appBar: AppBar(title: FitWordsText(loc.powerLossTitle, maxLines: 1, minScale: 0.5)),
       body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(24),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Icon(Icons.auto_awesome_outlined,
-                  size: 64, color: context.readableIcon(AppColors.blood)),
-              const SizedBox(height: 20),
-              Text(
-                loc.powerLossAncienHangedHeadline,
-                style: theme.textTheme.headlineMedium,
-                textAlign: TextAlign.center,
+        child: FillOrScroll(
+          padding: EdgeInsets.all(screenGutter(context)),
+          children: [
+            Icon(Icons.auto_awesome_outlined,
+                size: 64, color: context.readableIcon(AppColors.blood)),
+            const SizedBox(height: 20),
+            FitWordsText(
+              loc.powerLossAncienHangedHeadline,
+              style: theme.textTheme.headlineMedium,
+              textAlign: TextAlign.center,
+            ),
+            const SizedBox(height: 12),
+            Text(
+              loc.powerLossPublicExplanation,
+              style: theme.textTheme.bodyLarge,
+              textAlign: TextAlign.center,
+            ),
+            const SizedBox(height: 40),
+            SizedBox(
+              width: double.infinity,
+              child: ElevatedButton(
+                onPressed: onContinue,
+                child: Text(continueLabel),
               ),
-              const SizedBox(height: 12),
-              Text(
-                loc.powerLossPublicExplanation,
-                style: theme.textTheme.bodyLarge,
-                textAlign: TextAlign.center,
-              ),
-              const SizedBox(height: 40),
-              SizedBox(
-                width: double.infinity,
-                child: ElevatedButton(
-                  onPressed: onContinue,
-                  child: Text(continueLabel),
-                ),
-              ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );

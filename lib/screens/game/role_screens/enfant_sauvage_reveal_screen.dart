@@ -7,6 +7,8 @@ import '../../../models/role.dart';
 import '../../../providers/game_provider.dart';
 import '../../../theme/app_theme.dart';
 import '../../../widgets/role_image.dart';
+import '../../../widgets/fit_words_text.dart';
+import '../../../widgets/fill_or_scroll.dart';
 
 /// Annonce PUBLIQUE de la mutation de l'Enfant Sauvage (option
 /// "Mutation de l'Enfant Sauvage annoncée à tous") : son modèle vient de
@@ -69,70 +71,76 @@ class _EnfantSauvageRevealScreenState extends State<EnfantSauvageRevealScreen>
     return Scaffold(
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.all(28),
+          padding: EdgeInsets.all(screenGutter(context, regular: 28)),
           child: Column(
             children: [
-              const Spacer(),
-              Text(
-                loc.enfantSauvageRevealOverline.toUpperCase(),
-                style: theme.textTheme.labelLarge?.copyWith(
-                  letterSpacing: 1.6,
-                  color: theme.colorScheme.onSurface.withValues(alpha: 0.7),
-                ),
-                textAlign: TextAlign.center,
-              ),
-              const SizedBox(height: 28),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  _LabelledRole(
-                    role: RoleId.enfantSauvage,
-                    label: loc.roleShortName(RoleId.enfantSauvage),
-                    opacity: _childFade,
-                  ),
-                  FadeTransition(
-                    opacity: _arrow,
-                    child: SlideTransition(
-                      position: Tween(
-                              begin: const Offset(-0.4, 0), end: Offset.zero)
-                          .animate(_arrow),
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 12),
-                        child: Icon(Icons.arrow_forward_rounded,
-                            size: 36, color: wolfColor),
-                      ),
-                    ),
-                  ),
-                  ScaleTransition(
-                    scale: _wolfScale,
-                    child: _LabelledRole(
-                      role: RoleId.loupGarou,
-                      label: loc.roleShortName(RoleId.loupGarou),
-                      labelColor: wolfColor,
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 36),
-              FadeTransition(
-                opacity: _text,
-                child: Column(
+              Expanded(
+                child: FillOrScroll(
+                  padding: const EdgeInsets.symmetric(vertical: 12),
                   children: [
                     Text(
-                      loc.enfantSauvageRevealTitle,
-                      style: theme.textTheme.headlineMedium,
+                      loc.enfantSauvageRevealOverline.toUpperCase(),
+                      style: theme.textTheme.labelLarge?.copyWith(
+                        letterSpacing: 1.6,
+                        color: theme.colorScheme.onSurface.withValues(alpha: 0.7),
+                      ),
                       textAlign: TextAlign.center,
                     ),
-                    const SizedBox(height: 16),
-                    Text(
-                      loc.enfantSauvageRevealBody,
-                      style: theme.textTheme.bodyLarge,
-                      textAlign: TextAlign.center,
+                    const SizedBox(height: 28),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        _LabelledRole(
+                          role: RoleId.enfantSauvage,
+                          label: loc.roleShortName(RoleId.enfantSauvage),
+                          opacity: _childFade,
+                        ),
+                        FadeTransition(
+                          opacity: _arrow,
+                          child: SlideTransition(
+                            position: Tween(
+                                    begin: const Offset(-0.4, 0), end: Offset.zero)
+                                .animate(_arrow),
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(horizontal: 12),
+                              child: Icon(Icons.arrow_forward_rounded,
+                                  size: 36, color: wolfColor),
+                            ),
+                          ),
+                        ),
+                        ScaleTransition(
+                          scale: _wolfScale,
+                          child: _LabelledRole(
+                            role: RoleId.loupGarou,
+                            label: loc.roleShortName(RoleId.loupGarou),
+                            labelColor: wolfColor,
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 36),
+                    FadeTransition(
+                      opacity: _text,
+                      child: Column(
+                        children: [
+                          FitWordsText(
+                            loc.enfantSauvageRevealTitle,
+                            style: theme.textTheme.headlineMedium,
+                            textAlign: TextAlign.center,
+                          ),
+                          const SizedBox(height: 16),
+                          Text(
+                            loc.enfantSauvageRevealBody,
+                            style: theme.textTheme.bodyLarge,
+                            textAlign: TextAlign.center,
+                          ),
+                        ],
+                      ),
                     ),
                   ],
                 ),
               ),
-              const Spacer(),
+              const SizedBox(height: 12),
               SizedBox(
                 width: double.infinity,
                 child: ElevatedButton(

@@ -3,6 +3,8 @@ import 'package:thiercelieux/l10n/app_localizations.dart';
 import 'package:provider/provider.dart';
 import '../../providers/game_provider.dart';
 import '../../theme/app_theme.dart';
+import '../../widgets/fit_words_text.dart';
+import '../../widgets/fill_or_scroll.dart';
 
 /// Public reveal after the mayor election — the whole table sees who won,
 /// with a short badge animation before moving on to the debate.
@@ -45,52 +47,50 @@ class _MayorRevealScreenState extends State<MayorRevealScreen>
 
     return Scaffold(
       body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(28),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              ScaleTransition(
-                scale: _scale,
-                child: Container(
-                  padding: const EdgeInsets.all(20),
-                  decoration: const BoxDecoration(
-                    color: AppColors.lantern,
-                    shape: BoxShape.circle,
-                  ),
-                  child: const Icon(Icons.emoji_events,
-                      size: 56, color: AppColors.night),
+        child: FillOrScroll(
+          padding: EdgeInsets.symmetric(
+              horizontal: screenGutter(context, regular: 28), vertical: 28),
+          children: [
+            ScaleTransition(
+              scale: _scale,
+              child: Container(
+                padding: const EdgeInsets.all(20),
+                decoration: const BoxDecoration(
+                  color: AppColors.lantern,
+                  shape: BoxShape.circle,
                 ),
+                child: const Icon(Icons.emoji_events,
+                    size: 56, color: AppColors.night),
               ),
-              const SizedBox(height: 28),
-              Text(
-                loc.mayorRevealTitle,
-                style: theme.textTheme.titleLarge,
-                textAlign: TextAlign.center,
+            ),
+            const SizedBox(height: 28),
+            Text(
+              loc.mayorRevealTitle,
+              style: theme.textTheme.titleLarge,
+              textAlign: TextAlign.center,
+            ),
+            const SizedBox(height: 12),
+            FitWordsText(
+              mayor.name,
+              style: theme.textTheme.displayMedium
+                  ?.copyWith(color: context.readable(AppColors.lantern)),
+              textAlign: TextAlign.center,
+            ),
+            const SizedBox(height: 16),
+            Text(
+              loc.mayorRevealSubtitle,
+              style: theme.textTheme.bodyLarge,
+              textAlign: TextAlign.center,
+            ),
+            const SizedBox(height: 40),
+            SizedBox(
+              width: double.infinity,
+              child: ElevatedButton(
+                onPressed: gp.confirmMayorReveal,
+                child: Text(loc.mayorRevealContinueButton),
               ),
-              const SizedBox(height: 12),
-              Text(
-                mayor.name,
-                style: theme.textTheme.displayMedium
-                    ?.copyWith(color: context.readable(AppColors.lantern)),
-                textAlign: TextAlign.center,
-              ),
-              const SizedBox(height: 16),
-              Text(
-                loc.mayorRevealSubtitle,
-                style: theme.textTheme.bodyLarge,
-                textAlign: TextAlign.center,
-              ),
-              const SizedBox(height: 40),
-              SizedBox(
-                width: double.infinity,
-                child: ElevatedButton(
-                  onPressed: gp.confirmMayorReveal,
-                  child: Text(loc.mayorRevealContinueButton),
-                ),
-              ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );

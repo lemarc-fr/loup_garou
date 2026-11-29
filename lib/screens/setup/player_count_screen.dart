@@ -4,6 +4,8 @@ import 'package:provider/provider.dart';
 import '../../providers/game_provider.dart';
 import '../../providers/settings_provider.dart';
 import '../../theme/app_theme.dart';
+import '../../widgets/fill_or_scroll.dart';
+import '../../widgets/fit_words_text.dart';
 
 class PlayerCountScreen extends StatefulWidget {
   const PlayerCountScreen({super.key});
@@ -29,46 +31,52 @@ class _PlayerCountScreenState extends State<PlayerCountScreen> {
     final loc = AppLocalizations.of(context)!;
 
     return Scaffold(
-      appBar: AppBar(title: Text(loc.newGameTitle)),
+      appBar: AppBar(title: FitWordsText(loc.newGameTitle, maxLines: 1, minScale: 0.5)),
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.all(24),
+          padding: EdgeInsets.all(screenGutter(context)),
           child: Column(
             children: [
-              const Spacer(),
-              Text(loc.playerCountHowMany,
-                  style: theme.textTheme.headlineMedium,
-                  textAlign: TextAlign.center),
-              const SizedBox(height: 8),
-              Text(
-                loc.playerCountRangeDescription,
-                style: theme.textTheme.bodyMedium?.copyWith(
-                    color: AppColors.moonlight.withValues(alpha: 0.7)),
+              Expanded(
+                child: FillOrScroll(
+                  children: [
+                    FitWordsText(loc.playerCountHowMany,
+                        style: theme.textTheme.headlineMedium,
+                        textAlign: TextAlign.center),
+                    const SizedBox(height: 8),
+                    Text(
+                      loc.playerCountRangeDescription,
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                          color: AppColors.moonlight.withValues(alpha: 0.7)),
+                      textAlign: TextAlign.center,
+                    ),
+                    const SizedBox(height: 40),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        IconButton.filledTonal(
+                          onPressed:
+                              _count > 5 ? () => setState(() => _count--) : null,
+                          icon: const Icon(Icons.remove),
+                          iconSize: 28,
+                        ),
+                        Container(
+                          width: 110,
+                          alignment: Alignment.center,
+                          child: Text('$_count', style: theme.textTheme.displayLarge),
+                        ),
+                        IconButton.filledTonal(
+                          onPressed:
+                              _count < 24 ? () => setState(() => _count++) : null,
+                          icon: const Icon(Icons.add),
+                          iconSize: 28,
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
               ),
-              const SizedBox(height: 40),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  IconButton.filledTonal(
-                    onPressed:
-                        _count > 5 ? () => setState(() => _count--) : null,
-                    icon: const Icon(Icons.remove),
-                    iconSize: 28,
-                  ),
-                  Container(
-                    width: 110,
-                    alignment: Alignment.center,
-                    child: Text('$_count', style: theme.textTheme.displayLarge),
-                  ),
-                  IconButton.filledTonal(
-                    onPressed:
-                        _count < 24 ? () => setState(() => _count++) : null,
-                    icon: const Icon(Icons.add),
-                    iconSize: 28,
-                  ),
-                ],
-              ),
-              const Spacer(),
+              const SizedBox(height: 16),
               SizedBox(
                 width: double.infinity,
                 child: ElevatedButton(

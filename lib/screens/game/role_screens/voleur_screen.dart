@@ -47,37 +47,46 @@ class _VoleurContentState extends State<_VoleurContent> {
       accent: RoleId.voleur.info.accent,
       child: Column(
         children: [
-          RoleInstructionCard(
-            text: loc.voleurInstruction,
-            accent: RoleId.voleur.info.accent,
-          ),
-          if (forced) ...[
-            const SizedBox(height: 10),
-            RoleSectionCard(
-              child: Text(
-                loc.voleurBothWolvesWarning,
-                textAlign: TextAlign.center,
-                style: TextStyle(color: context.readable(AppColors.blood)),
+          // Les cartes défilent au besoin ; les boutons restent en bas.
+          Expanded(
+            child: SingleChildScrollView(
+              child: Column(
+                children: [
+                  RoleInstructionCard(
+                    text: loc.voleurInstruction,
+                    accent: RoleId.voleur.info.accent,
+                  ),
+                  if (forced) ...[
+                    const SizedBox(height: 10),
+                    RoleSectionCard(
+                      child: Text(
+                        loc.voleurBothWolvesWarning,
+                        textAlign: TextAlign.center,
+                        style: TextStyle(color: context.readable(AppColors.blood)),
+                      ),
+                    ),
+                  ],
+                  const SizedBox(height: 18),
+                  RoleSectionCard(
+                    child: Wrap(
+                      alignment: WrapAlignment.center,
+                      spacing: 14,
+                      runSpacing: 14,
+                      children: [
+                        for (final card in cards)
+                          _CardChoice(
+                            role: card,
+                            selected: selected == card,
+                            onTap: () => setState(() => selected = card),
+                          ),
+                      ],
+                    ),
+                  ),
+                ],
               ),
             ),
-          ],
-          const SizedBox(height: 18),
-          RoleSectionCard(
-            child: Wrap(
-              alignment: WrapAlignment.center,
-              spacing: 14,
-              runSpacing: 14,
-              children: [
-                for (final card in cards)
-                  _CardChoice(
-                    role: card,
-                    selected: selected == card,
-                    onTap: () => setState(() => selected = card),
-                  ),
-              ],
-            ),
           ),
-          const Spacer(),
+          const SizedBox(height: 12),
           SizedBox(
             width: double.infinity,
             child: ElevatedButton(

@@ -8,6 +8,8 @@ import '../../../theme/app_theme.dart';
 import '../../../widgets/pass_device_gate.dart';
 import '../../../widgets/player_grid_selector.dart';
 import 'collective_vote_screen.dart';
+import '../../widgets/fill_or_scroll.dart';
+import '../../widgets/fit_words_text.dart';
 
 /// Fait voter chaque joueur vivant, un par un (téléphone passé de main en
 /// main, vote secret), puis calcule le résultat. Une égalité se règle selon
@@ -125,10 +127,14 @@ class _SequentialVoteFlowState extends State<SequentialVoteFlow> {
       subtitle: loc.voteSecretSubtitle,
       accent: widget.accent,
       contentBuilder: (_) => Scaffold(
-        appBar: AppBar(title: Text(widget.title)),
+        appBar: AppBar(title: FitWordsText(widget.title, maxLines: 1, minScale: 0.5)),
+        // Consignes, rappels et joueurs défilent ensemble : avec plusieurs
+        // rappels (Corbeau, Bouc Émissaire, égalité...), une grille sous des
+        // rappels fixes n'aurait plus de place sur un petit téléphone.
         body: SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.all(20),
+          child: SingleChildScrollView(
+            padding:
+                EdgeInsets.all(screenGutter(context, regular: 20, compact: 12)),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
@@ -154,12 +160,7 @@ class _SequentialVoteFlowState extends State<SequentialVoteFlow> {
                   VoteNoteBox(note: note),
                 ],
                 const SizedBox(height: 20),
-                Expanded(
-                  child: SingleChildScrollView(
-                    child: PlayerGridSelector(
-                        players: selectable, onSelect: _castVote),
-                  ),
-                ),
+                PlayerGridSelector(players: selectable, onSelect: _castVote),
               ],
             ),
           ),
@@ -185,10 +186,11 @@ class _MayorTieBreak extends StatelessWidget {
     final mayor = state.byId(state.mayorId!);
 
     return Scaffold(
-      appBar: AppBar(title: Text(loc.voteTieMayorTitle)),
+      appBar: AppBar(title: FitWordsText(loc.voteTieMayorTitle, maxLines: 1, minScale: 0.5)),
       body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(20),
+        child: SingleChildScrollView(
+          padding:
+              EdgeInsets.all(screenGutter(context, regular: 20, compact: 12)),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
@@ -199,11 +201,7 @@ class _MayorTieBreak extends StatelessWidget {
                   style: theme.textTheme.bodyLarge,
                   textAlign: TextAlign.center),
               const SizedBox(height: 20),
-              Expanded(
-                child: SingleChildScrollView(
-                  child: PlayerGridSelector(players: tied, onSelect: onChosen),
-                ),
-              ),
+              PlayerGridSelector(players: tied, onSelect: onChosen),
             ],
           ),
         ),

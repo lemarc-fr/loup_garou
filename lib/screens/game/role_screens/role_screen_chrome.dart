@@ -1,6 +1,10 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import '../../../theme/app_theme.dart';
+import '../../../widgets/fill_or_scroll.dart';
+import '../../../widgets/fit_words_text.dart';
 
 /// Fond des cartes posées sur un écran de rôle. Suit le thème courant :
 /// ces écrans s'affichent la nuit (thème sombre) mais aussi le jour pour
@@ -16,18 +20,25 @@ class RoleScreenFrame extends StatelessWidget {
   final Color accent;
   final Widget child;
 
+  /// Le contenu défile s'il ne tient pas dans l'écran (petit téléphone,
+  /// grand texte), et occupe sinon toute la hauteur : une colonne centrée
+  /// le reste. Le contenu ne doit alors contenir ni `Expanded` ni
+  /// `Spacer` (voir FillOrScroll).
+  final bool scrollable;
+
   const RoleScreenFrame({
     super.key,
     required this.title,
     required this.accent,
     required this.child,
+    this.scrollable = false,
   });
 
   @override
   Widget build(BuildContext context) {
     final background = Theme.of(context).scaffoldBackgroundColor;
     return Scaffold(
-      appBar: AppBar(title: Text(title), centerTitle: true),
+      appBar: AppBar(title: FitWordsText(title, maxLines: 1, minScale: 0.5), centerTitle: true),
       body: Container(
         decoration: BoxDecoration(
           gradient: LinearGradient(
@@ -42,10 +53,27 @@ class RoleScreenFrame extends StatelessWidget {
           ),
         ),
         child: SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.all(20),
-            child: child,
-          ),
+          child: scrollable
+              ? LayoutBuilder(
+                  builder: (context, constraints) {
+                    final padding = EdgeInsets.all(
+                        screenGutter(context, regular: 20, compact: 12));
+                    return SingleChildScrollView(
+                      padding: padding,
+                      child: ConstrainedBox(
+                        constraints: BoxConstraints(
+                            minHeight: math.max(
+                                0, constraints.maxHeight - padding.vertical)),
+                        child: child,
+                      ),
+                    );
+                  },
+                )
+              : Padding(
+                  padding: EdgeInsets.all(
+                      screenGutter(context, regular: 20, compact: 12)),
+                  child: child,
+                ),
         ),
       ),
     );
@@ -93,12 +121,14 @@ class RoleInstructionCard extends StatelessWidget {
 
 class RoleSectionCard extends StatelessWidget {
   final Widget child;
-  final EdgeInsetsGeometry padding;
+
+  /// Par défaut 14 points, 10 sur un écran étroit.
+  final EdgeInsetsGeometry? padding;
 
   const RoleSectionCard({
     super.key,
     required this.child,
-    this.padding = const EdgeInsets.all(14),
+    this.padding,
   });
 
   @override
@@ -106,7 +136,8 @@ class RoleSectionCard extends StatelessWidget {
     final theme = Theme.of(context);
     return Container(
       width: double.infinity,
-      padding: padding,
+      padding: padding ??
+          EdgeInsets.all(screenGutter(context, regular: 14, compact: 10)),
       decoration: BoxDecoration(
         color: _cardColor(theme, alpha: 0.78),
         borderRadius: BorderRadius.circular(18),

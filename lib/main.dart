@@ -1,5 +1,5 @@
 import 'package:flutter/foundation.dart' show LicenseRegistry, LicenseEntryWithLineBreaks;
-import 'package:flutter/material.dart' show MaterialApp, StatelessWidget, BuildContext, runApp, Widget, Locale;
+import 'package:flutter/material.dart' show MaterialApp, MediaQuery, StatelessWidget, BuildContext, runApp, Widget, Locale;
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:google_fonts/google_fonts.dart' show GoogleFonts;
 import 'package:thiercelieux/l10n/app_localizations.dart';
@@ -28,6 +28,10 @@ void configureBundledFonts() {
     }
   });
 }
+
+/// Agrandissement maximal du texte suivi par l'app (voir
+/// ThiercelieuxApp.build).
+const double maxTextScale = 1.35;
 
 class ThiercelieuxApp extends StatelessWidget {
   /// Remplaçables dans les tests (hasard contrôlé, réglages déjà chargés).
@@ -66,6 +70,14 @@ class ThiercelieuxApp extends StatelessWidget {
           locale: locale,
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
+          // Texte agrandi dans les réglages du téléphone : suivi jusqu'à la
+          // plus grande taille standard d'iOS (×1,35). Les tailles
+          // « accessibilité » au-delà (jusqu'à ×3) ne laisseraient plus
+          // tenir un nom de joueur dans sa tuile.
+          builder: (context, child) => MediaQuery.withClampedTextScaling(
+            maxScaleFactor: maxTextScale,
+            child: child!,
+          ),
           home: const HomeScreen(),
         ),
       ),

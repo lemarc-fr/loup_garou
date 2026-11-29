@@ -6,6 +6,8 @@ import '../../services/narration_timing.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/countdown_button.dart';
 import '../../widgets/narration_host.dart';
+import '../../widgets/fit_words_text.dart';
+import '../../widgets/fill_or_scroll.dart';
 
 /// Écran de transition générique affiché après qu'un rôle (ou un petit
 /// groupe de rôles liés, comme les Loups et leurs sous-phases) a terminé
@@ -60,35 +62,33 @@ class _NightGoBackToSleepScreenState extends State<NightGoBackToSleepScreen> {
 
     return Scaffold(
       body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(28),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              const Icon(Icons.bedtime, size: 72, color: AppColors.lantern),
-              const SizedBox(height: 28),
-              Text(
-                loc.nightGoBackToSleepTitle,
-                style: theme.textTheme.displayMedium,
-                textAlign: TextAlign.center,
+        child: FillOrScroll(
+          padding: EdgeInsets.symmetric(
+              horizontal: screenGutter(context, regular: 28), vertical: 28),
+          children: [
+            const Icon(Icons.bedtime, size: 72, color: AppColors.lantern),
+            const SizedBox(height: 28),
+            FitWordsText(
+              loc.nightGoBackToSleepTitle,
+              style: theme.textTheme.displayMedium,
+              textAlign: TextAlign.center,
+            ),
+            const SizedBox(height: 16),
+            Text(
+              loc.nightGoBackToSleepInstruction,
+              style: theme.textTheme.bodyLarge,
+              textAlign: TextAlign.center,
+            ),
+            const SizedBox(height: 40),
+            SizedBox(
+              width: double.infinity,
+              child: CountdownButton(
+                label: loc.continueButtonLabel,
+                duration: _countdown,
+                onPressed: gp.advanceGeneric,
               ),
-              const SizedBox(height: 16),
-              Text(
-                loc.nightGoBackToSleepInstruction,
-                style: theme.textTheme.bodyLarge,
-                textAlign: TextAlign.center,
-              ),
-              const SizedBox(height: 40),
-              SizedBox(
-                width: double.infinity,
-                child: CountdownButton(
-                  label: loc.continueButtonLabel,
-                  duration: _countdown,
-                  onPressed: gp.advanceGeneric,
-                ),
-              ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );

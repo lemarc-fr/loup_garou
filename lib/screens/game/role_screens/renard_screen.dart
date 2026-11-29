@@ -53,39 +53,49 @@ class _RenardContentState extends State<_RenardContent> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            RoleInstructionCard(
-              text: foundWolf
-                  ? loc.renardResultWolfFound
-                  : loc.renardResultNoWolf,
-              accent: foundWolf ? AppColors.blood : AppColors.forest,
-            ),
-            const SizedBox(height: 20),
-            RoleSectionCard(
-              child: Column(
-                children: [
-                  Text(loc.renardResultTrioLabel,
-                      style: theme.textTheme.bodyMedium,
-                      textAlign: TextAlign.center),
-                  const SizedBox(height: 12),
-                  Wrap(
-                    alignment: WrapAlignment.center,
-                    spacing: 10,
-                    runSpacing: 10,
-                    children: [
-                      for (final p in trio)
-                        Chip(
-                          label: Text(p.name),
-                          side: BorderSide(
-                              color: context.readableIcon(foundWolf
-                                  ? AppColors.blood
-                                  : AppColors.forest)),
-                        ),
-                    ],
-                  ),
-                ],
+            // Le contenu défile au besoin ; le bouton reste en bas.
+            Expanded(
+              child: SingleChildScrollView(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    RoleInstructionCard(
+                      text: foundWolf
+                          ? loc.renardResultWolfFound
+                          : loc.renardResultNoWolf,
+                      accent: foundWolf ? AppColors.blood : AppColors.forest,
+                    ),
+                    const SizedBox(height: 20),
+                    RoleSectionCard(
+                      child: Column(
+                        children: [
+                          Text(loc.renardResultTrioLabel,
+                              style: theme.textTheme.bodyMedium,
+                              textAlign: TextAlign.center),
+                          const SizedBox(height: 12),
+                          Wrap(
+                            alignment: WrapAlignment.center,
+                            spacing: 10,
+                            runSpacing: 10,
+                            children: [
+                              for (final p in trio)
+                                Chip(
+                                  label: Text(p.name),
+                                  side: BorderSide(
+                                      color: context.readableIcon(foundWolf
+                                          ? AppColors.blood
+                                          : AppColors.forest)),
+                                ),
+                            ],
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
-            const Spacer(),
+            const SizedBox(height: 12),
             ElevatedButton(
               // C'est ici que le moteur applique la conséquence (pouvoir
               // conservé ou perdu) et passe à la phase suivante.

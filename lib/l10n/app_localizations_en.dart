@@ -1336,21 +1336,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Their vote will count twice in village votes.';
 
   @override
-  String get voteModeQuestion => 'How do you want to vote?';
+  String get voteModeCollectiveButton => 'Vote by show of hands';
 
   @override
-  String get voteModeCollectiveButton => 'Open vote';
-
-  @override
-  String get voteModeCollectiveHint =>
-      'Everyone votes at the same time, out loud or by show of hands.';
-
-  @override
-  String get voteModeSecretButton => 'Secret vote';
-
-  @override
-  String get voteModeSecretHint =>
-      'The phone goes from hand to hand, everyone votes in secret.';
+  String get voteModeSecretButton => 'Vote in secret';
 
   @override
   String get collectiveVoteMayorInstruction =>

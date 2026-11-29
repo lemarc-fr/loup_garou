@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:thiercelieux/l10n/app_localizations.dart';
 import '../../models/player.dart';
 import '../../theme/app_theme.dart';
+import '../../widgets/fill_or_scroll.dart';
 import '../../widgets/player_grid_selector.dart';
+import '../../widgets/fit_words_text.dart';
 
 /// Une information à rappeler à la table avant un vote collectif (voix
 /// double du maire, malédiction du Corbeau...).
@@ -55,28 +57,35 @@ class _CollectiveVoteScreenState extends State<CollectiveVoteScreen> {
         widget.candidates.where((p) => p.id == _selectedId).firstOrNull;
 
     return Scaffold(
-      appBar: AppBar(title: Text(widget.title)),
+      appBar: AppBar(title: FitWordsText(widget.title, maxLines: 1, minScale: 0.5)),
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.all(20),
+          padding: EdgeInsets.all(screenGutter(context, regular: 20, compact: 12)),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text(widget.instruction,
-                  style: theme.textTheme.bodyLarge,
-                  textAlign: TextAlign.center),
-              for (final note in widget.notes) ...[
-                const SizedBox(height: 10),
-                VoteNoteBox(note: note),
-              ],
-              const SizedBox(height: 16),
+              // Consignes, rappels et joueurs défilent ensemble ; les
+              // boutons restent en bas.
               Expanded(
                 child: SingleChildScrollView(
-                  child: PlayerGridSelector(
-                    players: widget.candidates,
-                    selectedId: _selectedId,
-                    onSelect: (id) => setState(
-                        () => _selectedId = _selectedId == id ? null : id),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Text(widget.instruction,
+                          style: theme.textTheme.bodyLarge,
+                          textAlign: TextAlign.center),
+                      for (final note in widget.notes) ...[
+                        const SizedBox(height: 10),
+                        VoteNoteBox(note: note),
+                      ],
+                      const SizedBox(height: 16),
+                      PlayerGridSelector(
+                        players: widget.candidates,
+                        selectedId: _selectedId,
+                        onSelect: (id) => setState(
+                            () => _selectedId = _selectedId == id ? null : id),
+                      ),
+                    ],
                   ),
                 ),
               ),

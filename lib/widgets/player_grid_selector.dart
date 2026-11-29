@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../models/player.dart';
+import 'fit_words_text.dart';
 
 /// Grille de tuiles-joueurs, utilisée partout où quelqu'un doit "pointer"
 /// un joueur : cible de la voyante, victime des loups, vote, etc.
@@ -22,15 +23,19 @@ class PlayerGridSelector extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    // Tuiles de hauteur fixe, deux lignes de nom : trois colonnes dès 320
+    // points de large, et une partie à 18 joueurs tient presque sur un
+    // écran. La hauteur suit l'agrandissement du texte du téléphone.
+    final lineHeight = MediaQuery.textScalerOf(context).scale(16) * 1.35;
     return GridView.builder(
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
       itemCount: players.length,
-      gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
-        maxCrossAxisExtent: 160,
-        mainAxisSpacing: 12,
-        crossAxisSpacing: 12,
-        childAspectRatio: 1.3,
+      gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
+        maxCrossAxisExtent: 120,
+        mainAxisSpacing: 10,
+        crossAxisSpacing: 10,
+        mainAxisExtent: 2 * lineHeight + 22,
       ),
       itemBuilder: (context, index) {
         final p = players[index];
@@ -49,7 +54,7 @@ class PlayerGridSelector extends StatelessWidget {
             borderRadius: BorderRadius.circular(16),
             onTap: disabled ? null : () => onSelect(p.id),
             child: Container(
-              padding: const EdgeInsets.all(12),
+              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 8),
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(16),
                 border: Border.all(
@@ -61,10 +66,13 @@ class PlayerGridSelector extends StatelessWidget {
               alignment: Alignment.center,
               child: Opacity(
                 opacity: disabled ? 0.35 : 1,
-                child: Text(
+                child: FitWordsText(
                   p.name,
                   textAlign: TextAlign.center,
+                  maxLines: 2,
+                  minScale: 0.7,
                   style: theme.textTheme.bodyLarge?.copyWith(
+                    height: 1.25,
                     fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
                     color: selected ? theme.colorScheme.onPrimary : null,
                   ),

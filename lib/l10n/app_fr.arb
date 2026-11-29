@@ -1033,7 +1033,7 @@
   "@endGameReturnHomeButton": {
     "description": "Bouton pour revenir à l'écran d'accueil"
   },
-  "mayorElectionExplainText": "Vous allez élire le Capitaine",
+  "mayorElectionExplainText": "Vous allez élire le maire",
   "@mayorElectionExplainText": {
     "description": "Explication avant le vote de l'élection du maire"
   },
@@ -1670,25 +1670,13 @@
   "@mayorElectionDoubleVoiceExplain": {
     "description": "Rappel du pouvoir du maire avant son élection"
   },
-  "voteModeQuestion": "Comment voulez-vous voter ?",
-  "@voteModeQuestion": {
-    "description": "Question avant un vote : collectif ou secret"
-  },
-  "voteModeCollectiveButton": "Vote collectif",
+  "voteModeCollectiveButton": "Voter à main levée",
   "@voteModeCollectiveButton": {
     "description": "Choix du vote collectif"
   },
-  "voteModeCollectiveHint": "Tout le monde vote en même temps, à voix haute ou à main levée.",
-  "@voteModeCollectiveHint": {
-    "description": "Explication du vote collectif"
-  },
-  "voteModeSecretButton": "Vote secret",
+  "voteModeSecretButton": "Voter en secret",
   "@voteModeSecretButton": {
     "description": "Choix du vote secret"
-  },
-  "voteModeSecretHint": "Le téléphone passe de main en main, chacun vote en secret.",
-  "@voteModeSecretHint": {
-    "description": "Explication du vote secret"
   },
   "collectiveVoteMayorInstruction": "Votez tous ensemble, puis sélectionnez le joueur élu maire.",
   "@collectiveVoteMayorInstruction": {

@@ -10,6 +10,19 @@ import 'sequential_vote_flow.dart';
 class VillageVoteScreen extends StatefulWidget {
   const VillageVoteScreen({super.key});
 
+  /// La malédiction du Corbeau, si sa cible est vivante. Annoncée dès le
+  /// lever du jour (DayRevealScreen), rappelée pendant le débat et le vote.
+  static CollectiveVoteNote? corbeauNote(
+      GameState state, AppLocalizations loc) {
+    final cursed = state.tryById(state.corbeauCursedId);
+    if (cursed == null || !cursed.alive) return null;
+    return CollectiveVoteNote(
+      icon: Icons.campaign,
+      color: AppColors.blood,
+      text: loc.collectiveVoteCorbeauCurse(cursed.name),
+    );
+  }
+
   @override
   State<VillageVoteScreen> createState() => _VillageVoteScreenState();
 }
@@ -68,7 +81,7 @@ class _VillageVoteScreenState extends State<VillageVoteScreen> {
       // Les deux voix du Corbeau sont ajoutées au décompte : chaque votant
       // doit le savoir, comme la règle en cas d'égalité.
       notes: [
-        if (_corbeauNote(state, loc) case final note?) note,
+        if (VillageVoteScreen.corbeauNote(state, loc) case final note?) note,
         if (_boucNote(state, loc) case final note?) note,
         _tieRuleNote(tieRule, loc),
       ],
@@ -76,17 +89,6 @@ class _VillageVoteScreenState extends State<VillageVoteScreen> {
       onTie: ({mayorChoiceId}) =>
           gp.resolveVillageVoteTie(mayorChoiceId: mayorChoiceId),
       onResolved: (eliminatedId) => gp.resolveVillageVote(eliminatedId),
-    );
-  }
-
-  static CollectiveVoteNote? _corbeauNote(
-      GameState state, AppLocalizations loc) {
-    final cursed = state.tryById(state.corbeauCursedId);
-    if (cursed == null || !cursed.alive) return null;
-    return CollectiveVoteNote(
-      icon: Icons.campaign,
-      color: AppColors.blood,
-      text: loc.collectiveVoteCorbeauCurse(cursed.name),
     );
   }
 
@@ -126,7 +128,7 @@ class _VillageVoteScreenState extends State<VillageVoteScreen> {
           color: AppColors.lantern,
           text: loc.collectiveVoteMayorDoubleVoice(mayor.name),
         ),
-      if (_corbeauNote(state, loc) case final note?) note,
+      if (VillageVoteScreen.corbeauNote(state, loc) case final note?) note,
       for (final id in state.disenfranchisedPlayerIds)
         if (state.tryById(id)?.alive ?? false)
           CollectiveVoteNote(

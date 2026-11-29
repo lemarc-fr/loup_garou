@@ -7,6 +7,8 @@ import '../../../providers/game_provider.dart';
 import '../../../theme/app_theme.dart';
 import '../../../widgets/pass_device_gate.dart';
 import 'role_screen_chrome.dart';
+import '../../../widgets/fit_words_text.dart';
+import '../../../widgets/fill_or_scroll.dart';
 
 /// Révélation des Amoureux, juste après le tour de Cupidon.
 ///
@@ -96,45 +98,51 @@ class _LoversRevealPrivateScreen extends StatelessWidget {
           const SizedBox(height: 8),
           Text(loc.roleRevealPlayerProgress(index + 1, total),
               style: theme.textTheme.bodyMedium),
-          const Spacer(),
-          Icon(Icons.mark_email_unread_outlined,
-              size: 72, color: context.readableIcon(accent)),
-          const SizedBox(height: 20),
-          RoleSectionCard(
-            padding: const EdgeInsets.all(20),
-            child: Column(
+          Expanded(
+            child: FillOrScroll(
+              padding: const EdgeInsets.symmetric(vertical: 12),
               children: [
-                Text(
-                  lover != null
-                      ? loc.loversRevealLoverHeadline
-                      : loc.loversRevealNothingHeadline,
-                  style: theme.textTheme.headlineMedium,
-                  textAlign: TextAlign.center,
+                Icon(Icons.mark_email_unread_outlined,
+                    size: 72, color: context.readableIcon(accent)),
+                const SizedBox(height: 20),
+                RoleSectionCard(
+                  padding: const EdgeInsets.all(20),
+                  child: Column(
+                    children: [
+                      FitWordsText(
+                        lover != null
+                            ? loc.loversRevealLoverHeadline
+                            : loc.loversRevealNothingHeadline,
+                        style: theme.textTheme.headlineMedium,
+                        textAlign: TextAlign.center,
+                      ),
+                      const SizedBox(height: 16),
+                      if (lover != null) ...[
+                        Text(
+                          loc.loverBondMessage(lover.name),
+                          style: theme.textTheme.titleLarge
+                              ?.copyWith(color: context.readable(accent)),
+                          textAlign: TextAlign.center,
+                        ),
+                        const SizedBox(height: 12),
+                        Text(
+                          loc.loverBondRule,
+                          style: theme.textTheme.bodyLarge,
+                          textAlign: TextAlign.center,
+                        ),
+                      ] else
+                        Text(
+                          loc.loversRevealNothingBody,
+                          style: theme.textTheme.bodyLarge,
+                          textAlign: TextAlign.center,
+                        ),
+                    ],
+                  ),
                 ),
-                const SizedBox(height: 16),
-                if (lover != null) ...[
-                  Text(
-                    loc.loverBondMessage(lover.name),
-                    style: theme.textTheme.titleLarge
-                        ?.copyWith(color: context.readable(accent)),
-                    textAlign: TextAlign.center,
-                  ),
-                  const SizedBox(height: 12),
-                  Text(
-                    loc.loverBondRule,
-                    style: theme.textTheme.bodyLarge,
-                    textAlign: TextAlign.center,
-                  ),
-                ] else
-                  Text(
-                    loc.loversRevealNothingBody,
-                    style: theme.textTheme.bodyLarge,
-                    textAlign: TextAlign.center,
-                  ),
               ],
             ),
           ),
-          const Spacer(),
+          const SizedBox(height: 12),
           SizedBox(
             width: double.infinity,
             child: ElevatedButton(
