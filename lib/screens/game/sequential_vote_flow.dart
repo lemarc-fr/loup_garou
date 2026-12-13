@@ -127,7 +127,7 @@ class _SequentialVoteFlowState extends State<SequentialVoteFlow> {
       subtitle: loc.voteSecretSubtitle,
       accent: widget.accent,
       contentBuilder: (_) => Scaffold(
-        appBar: AppBar(title: FitWordsText(widget.title, maxLines: 1, minScale: 0.5)),
+        appBar: AppBar(automaticallyImplyLeading: false, title: FitWordsText(widget.title, maxLines: 1, minScale: 0.5)),
         // Consignes, rappels et joueurs défilent ensemble : avec plusieurs
         // rappels (Corbeau, Bouc Émissaire, égalité...), une grille sous des
         // rappels fixes n'aurait plus de place sur un petit téléphone.
@@ -186,7 +186,7 @@ class _MayorTieBreak extends StatelessWidget {
     final mayor = state.byId(state.mayorId!);
 
     return Scaffold(
-      appBar: AppBar(title: FitWordsText(loc.voteTieMayorTitle, maxLines: 1, minScale: 0.5)),
+      appBar: AppBar(automaticallyImplyLeading: false, title: FitWordsText(loc.voteTieMayorTitle, maxLines: 1, minScale: 0.5)),
       body: SafeArea(
         child: SingleChildScrollView(
           padding:

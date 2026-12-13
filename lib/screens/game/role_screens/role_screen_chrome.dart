@@ -38,7 +38,7 @@ class RoleScreenFrame extends StatelessWidget {
   Widget build(BuildContext context) {
     final background = Theme.of(context).scaffoldBackgroundColor;
     return Scaffold(
-      appBar: AppBar(title: FitWordsText(title, maxLines: 1, minScale: 0.5), centerTitle: true),
+      appBar: AppBar(automaticallyImplyLeading: false, title: FitWordsText(title, maxLines: 1, minScale: 0.5), centerTitle: true),
       body: Container(
         decoration: BoxDecoration(
           gradient: LinearGradient(

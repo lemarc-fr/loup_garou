@@ -31,7 +31,11 @@ class FillOrScroll extends StatelessWidget {
       builder: (context, constraints) => SingleChildScrollView(
         padding: padding,
         child: ConstrainedBox(
+          // Le corps d'un Scaffold reçoit une largeur libre : sans minWidth,
+          // la colonne prend la largeur de son plus large enfant et se colle
+          // à gauche quand les textes sont courts.
           constraints: BoxConstraints(
+            minWidth: math.max(0, constraints.maxWidth - padding.horizontal),
             minHeight: math.max(0, constraints.maxHeight - padding.vertical),
           ),
           // Sans hauteur maximale, la colonne prend la hauteur de son

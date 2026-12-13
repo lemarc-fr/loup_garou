@@ -191,6 +191,9 @@ class AppTheme {
       appBarTheme: AppBarTheme(
         backgroundColor: Colors.transparent,
         elevation: 0,
+        // Material 3 teinte la barre quand le contenu défile dessous.
+        scrolledUnderElevation: 0,
+        surfaceTintColor: Colors.transparent,
         titleTextStyle: GoogleFonts.cinzel(
             fontSize: 20,
             fontWeight: FontWeight.w600,
@@ -258,6 +261,9 @@ class AppTheme {
       appBarTheme: AppBarTheme(
         backgroundColor: Colors.transparent,
         elevation: 0,
+        // Material 3 teinte la barre quand le contenu défile dessous.
+        scrolledUnderElevation: 0,
+        surfaceTintColor: Colors.transparent,
         titleTextStyle: GoogleFonts.cinzel(
             fontSize: 20, fontWeight: FontWeight.w600, color: AppColors.ink),
         iconTheme: const IconThemeData(color: AppColors.ink),

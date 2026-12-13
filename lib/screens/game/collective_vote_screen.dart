@@ -57,7 +57,7 @@ class _CollectiveVoteScreenState extends State<CollectiveVoteScreen> {
         widget.candidates.where((p) => p.id == _selectedId).firstOrNull;
 
     return Scaffold(
-      appBar: AppBar(title: FitWordsText(widget.title, maxLines: 1, minScale: 0.5)),
+      appBar: AppBar(automaticallyImplyLeading: false, title: FitWordsText(widget.title, maxLines: 1, minScale: 0.5)),
       body: SafeArea(
         child: Padding(
           padding: EdgeInsets.all(screenGutter(context, regular: 20, compact: 12)),

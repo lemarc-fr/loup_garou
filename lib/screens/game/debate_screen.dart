@@ -21,7 +21,7 @@ class DebateScreen extends StatelessWidget {
     final gutter = screenGutter(context, regular: 28);
 
     return Scaffold(
-      appBar: AppBar(title: FitWordsText(loc.debateTitle, maxLines: 1, minScale: 0.5)),
+      appBar: AppBar(automaticallyImplyLeading: false, title: FitWordsText(loc.debateTitle, maxLines: 1, minScale: 0.5)),
       body: SafeArea(
         child: Padding(
           padding: EdgeInsets.fromLTRB(gutter, 0, gutter, 20),

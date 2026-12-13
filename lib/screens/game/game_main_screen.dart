@@ -134,7 +134,7 @@ class GameMainScreen extends StatelessWidget {
           ),
         ),
         const Align(
-          alignment: Alignment.topRight,
+          alignment: Alignment.topCenter,
           child: SafeArea(child: GameToolbar()),
         ),
       ],

@@ -106,12 +106,16 @@ class _PlayerNamesScreenState extends State<PlayerNamesScreen> {
             ),
             Expanded(
               child: ListView.separated(
-                padding: const EdgeInsets.symmetric(horizontal: 24),
+                // Le libellé d'un champ rempli ou actif déborde au-dessus de
+                // sa bordure : sans marge, le bord de la liste le rogne.
+                padding: const EdgeInsets.fromLTRB(24, 12, 24, 12),
                 itemCount: _controllers.length,
                 separatorBuilder: (_, __) => const SizedBox(height: 12),
                 itemBuilder: (context, index) => TextField(
                   controller: _controllers[index],
                   focusNode: _focusNodes[index],
+                  // Quand le clavier fait défiler la liste jusqu'au champ.
+                  scrollPadding: const EdgeInsets.fromLTRB(20, 40, 20, 20),
                   textCapitalization: TextCapitalization.words,
                   // Mémorise la saisie pour la retrouver après un retour
                   // arrière vers la sélection des rôles.

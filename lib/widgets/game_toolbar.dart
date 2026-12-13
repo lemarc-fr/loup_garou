@@ -6,8 +6,9 @@ import '../theme/app_theme.dart';
 import 'game_progress_sheet.dart';
 import 'game_roles_sheet.dart';
 
-/// Barre d'outils affichée en haut à droite de chaque écran de partie (voir
-/// GameMainScreen) : rôles de la partie, réglages, résumé.
+/// Barre d'outils affichée en haut de chaque écran de partie (voir
+/// GameMainScreen) : retour à gauche ; rôles de la partie, réglages, résumé
+/// à droite. Les AppBar des écrans de partie n'ont donc pas de flèche.
 ///
 /// Elle a sa propre bande en haut de l'écran ([height]) : les écrans de
 /// partie sont décalés d'autant, pour qu'elle ne recouvre jamais leur
@@ -22,10 +23,19 @@ class GameToolbar extends StatelessWidget {
   Widget build(BuildContext context) {
     final loc = AppLocalizations.of(context)!;
     return Padding(
-      padding: const EdgeInsets.only(top: 6, right: 6),
+      padding: const EdgeInsets.fromLTRB(12, 6, 12, 0),
       child: Row(
-        mainAxisSize: MainAxisSize.min,
         children: [
+          if (Navigator.canPop(context))
+            ToolbarPill(
+              tooltip: MaterialLocalizations.of(context).backButtonTooltip,
+              onTap: () => Navigator.maybePop(context),
+              child: const IconTheme(
+                data: IconThemeData(size: 20, color: AppColors.moonlight),
+                child: BackButtonIcon(),
+              ),
+            ),
+          const Spacer(),
           ToolbarPill(
             tooltip: loc.gameRolesTooltip,
             onTap: () => showGameRolesSheet(context),

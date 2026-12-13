@@ -61,7 +61,7 @@ class _EndGameScreenState extends State<EndGameScreen> {
     final winners = result.winningPlayerIds.map(state.byId).toList();
 
     return Scaffold(
-      appBar: AppBar(title: FitWordsText(loc.endGameTitle, maxLines: 1, minScale: 0.5)),
+      appBar: AppBar(automaticallyImplyLeading: false, title: FitWordsText(loc.endGameTitle, maxLines: 1, minScale: 0.5)),
       body: SafeArea(
         child: Padding(
           padding: EdgeInsets.fromLTRB(

@@ -22,7 +22,7 @@ class VoteResultScreen extends StatelessWidget {
     final deaths = state.deathsThisWave.map(state.byId).toList();
 
     return Scaffold(
-      appBar: AppBar(title: FitWordsText(loc.voteResultTitle, maxLines: 1, minScale: 0.5)),
+      appBar: AppBar(automaticallyImplyLeading: false, title: FitWordsText(loc.voteResultTitle, maxLines: 1, minScale: 0.5)),
       body: SafeArea(
         child: Padding(
           padding: EdgeInsets.fromLTRB(

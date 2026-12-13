@@ -23,7 +23,7 @@ class MayorSuccessionScreen extends StatelessWidget {
     final loc = AppLocalizations.of(context)!;
 
     return Scaffold(
-      appBar: AppBar(title: FitWordsText(loc.mayorSuccessionTitle, maxLines: 1, minScale: 0.5)),
+      appBar: AppBar(automaticallyImplyLeading: false, title: FitWordsText(loc.mayorSuccessionTitle, maxLines: 1, minScale: 0.5)),
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(24),
