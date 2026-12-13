@@ -1,5 +1,5 @@
 import 'package:flutter/foundation.dart' show LicenseRegistry, LicenseEntryWithLineBreaks;
-import 'package:flutter/material.dart' show MaterialApp, MediaQuery, StatelessWidget, BuildContext, runApp, Widget, Locale;
+import 'package:flutter/material.dart' show MaterialApp, MediaQuery, StatelessWidget, BuildContext, runApp, Widget, Locale, WidgetsFlutterBinding;
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:google_fonts/google_fonts.dart' show GoogleFonts;
 import 'package:thiercelieux/l10n/app_localizations.dart';
@@ -8,10 +8,15 @@ import 'package:thiercelieux/providers/settings_provider.dart' show SettingsProv
 import 'providers/game_provider.dart' show GameProvider;
 import 'providers/stats_provider.dart' show StatsProvider;
 import 'screens/home/home_screen.dart' show HomeScreen;
+import 'services/audio_updates.dart' show AudioUpdates;
 import 'theme/app_theme.dart' show AppTheme;
 
 void main() {
+  WidgetsFlutterBinding.ensureInitialized();
   configureBundledFonts();
+  // Nouvelles pistes audio publiées sur GitHub : cherchées en fond, l'app
+  // démarre sans attendre (les pistes embarquées suffisent).
+  AudioUpdates.instance.start();
   runApp(const ThiercelieuxApp());
 }
 

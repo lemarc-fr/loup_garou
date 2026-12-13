@@ -1,4 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Téléchargement des nouvelles pistes audio (lib/services/audio_updates.dart). -->
+    <uses-permission android:name="android.permission.INTERNET"/>
     <application
         android:label="loup_garou"
         android:name="${applicationName}"

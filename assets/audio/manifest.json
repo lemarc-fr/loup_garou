@@ -1,0 +1,233 @@
+{
+  "format": 1,
+  "files": {
+    "assets/audio/music/night.mp3": {
+      "sha256": "8ed8cc5d4976354f0d32d5e23bf2754c1aaf7456594af53f487e1ec00d9b4121",
+      "size": 3331605
+    },
+    "assets/audio/sfx/daybreak.mp3": {
+      "sha256": "b0c17c99601b295bdc8c27ab3648f1197ca3e0341a8f1f85bc53ff0ec3ac29f4",
+      "size": 75674
+    },
+    "assets/audio/sfx/howl.mp3": {
+      "sha256": "a31b9d0736d826186b71ec29d4286cf7fe1b5b3acc1b738ea60140f8d9bd4c90",
+      "size": 63068
+    },
+    "assets/audio/voice/en/dayBreaks.mp3": {
+      "sha256": "b611c5571b873fe463c19faa077edff68e14c81b142f1c8153c0f48751c203d4",
+      "size": 20623
+    },
+    "assets/audio/voice/en/loversReveal.mp3": {
+      "sha256": "96824c8652ed51675f98cf51d26d9629a370e62b42ae06cc30ededbaebb87d6f",
+      "size": 123228
+    },
+    "assets/audio/voice/en/nightFalls.mp3": {
+      "sha256": "485610526e9820c8b86d8c78c5386f7b9a29451437787d468247056a467e2618",
+      "size": 17160
+    },
+    "assets/audio/voice/en/sleepCorbeau.mp3": {
+      "sha256": "69480ec01548eefcd3f8e5ab77b2e0d0a377e794e1834a7c5fe85736fd1f01de",
+      "size": 20022
+    },
+    "assets/audio/voice/en/sleepCupidon.mp3": {
+      "sha256": "69f2073b64daaa0ad22dedc47ecf2d3cd611613e06cda5e507995acdf0a9617f",
+      "size": 16589
+    },
+    "assets/audio/voice/en/sleepEnfantSauvage.mp3": {
+      "sha256": "e0ade8f303ab8adaae30edc778e95758eaf7a0d3f0b46e7ab3bf20f220dd3824",
+      "size": 21555
+    },
+    "assets/audio/voice/en/sleepGrandMechantLoup.mp3": {
+      "sha256": "21ddcc4182f1b689015fd4500324e9ac9bcde71e1bfe600de89b8f2831889ba8",
+      "size": 34907
+    },
+    "assets/audio/voice/en/sleepInfectPereDesLoups.mp3": {
+      "sha256": "22958d7b9247a4496560d5f841842d7a0fb8f1793b9f779ff6703d3419aa6d49",
+      "size": 25337
+    },
+    "assets/audio/voice/en/sleepLoupBlanc.mp3": {
+      "sha256": "c07a7b20b0081664b9c2bd1a99fbeb0127e86e1b13cfd00e872b42fd40a1a0c6",
+      "size": 23781
+    },
+    "assets/audio/voice/en/sleepLoups.mp3": {
+      "sha256": "609a4a454d0651ac0787c4ea76cf1001f3e363d1156183c97e4e10ca2bbf02c3",
+      "size": 22480
+    },
+    "assets/audio/voice/en/sleepRenard.mp3": {
+      "sha256": "9d076787a2b02849122621a3ec8a80814bd110825e7deb3521f7bf9501c8271e",
+      "size": 21692
+    },
+    "assets/audio/voice/en/sleepSalvateur.mp3": {
+      "sha256": "017b9b60da65325573bb35de85cf9b99bd81b140a268f36d760a92afb4087f9d",
+      "size": 24602
+    },
+    "assets/audio/voice/en/sleepSorciere.mp3": {
+      "sha256": "3b5078d737bc237e70f97b0daa39e2d4ab6f25c6232994810ab5c784d8aa1aca",
+      "size": 22000
+    },
+    "assets/audio/voice/en/sleepVoleur.mp3": {
+      "sha256": "1a6d41606311c0e860a336ffa1fb4fdfe4bc3f4ec714182af0e8413658dd223f",
+      "size": 18617
+    },
+    "assets/audio/voice/en/sleepVoyante.mp3": {
+      "sha256": "e8e76744f947c6fd51ba158f39619ea135c0a6008bc14ba1abe3213ca3ebd114",
+      "size": 17184
+    },
+    "assets/audio/voice/en/wakeCorbeau.mp3": {
+      "sha256": "a7bb80adee24f141130ecb5563aaa2ec47df82cc8c70d0b1191d2fc5a2b570d6",
+      "size": 14003
+    },
+    "assets/audio/voice/en/wakeCupidon.mp3": {
+      "sha256": "2807a5c8fc51009a4293ed8889fd1c6f2a8d0baac36b9a6e434bbfeaaf18cfcb",
+      "size": 12939
+    },
+    "assets/audio/voice/en/wakeEnfantSauvage.mp3": {
+      "sha256": "91d9282681930ce81b533dc696a55d8bfc3701f18e96740c968bffa2c9e18740",
+      "size": 15411
+    },
+    "assets/audio/voice/en/wakeGrandMechantLoup.mp3": {
+      "sha256": "b851db7a5748ae17cf5aa86565a4e661f7decddf43c67bde0f04b54b1f193c2f",
+      "size": 17857
+    },
+    "assets/audio/voice/en/wakeInfectPereDesLoups.mp3": {
+      "sha256": "3d0dfaf3795d25c8f5404db823a033c1e86ad744f0859a634092f97f4fe12a8f",
+      "size": 19263
+    },
+    "assets/audio/voice/en/wakeLoupBlanc.mp3": {
+      "sha256": "bfb2f1da7c766289a5fdcb7fc7c2b33899e57cea1c843989e534b6f7a47a2e8e",
+      "size": 19263
+    },
+    "assets/audio/voice/en/wakeLoups.mp3": {
+      "sha256": "70fe91827646d6ec4af92472e491351bbd547fa474d173d93426080adcdcc497",
+      "size": 15014
+    },
+    "assets/audio/voice/en/wakeRenard.mp3": {
+      "sha256": "26248b4fea9d56c26d5b2c7de2beb5411fc2e2045e4f2026150c2a47af443f74",
+      "size": 12809
+    },
+    "assets/audio/voice/en/wakeSalvateur.mp3": {
+      "sha256": "583627252f7a106ecc3d9d40704d913d41387018b916f6a5dcf01b156c41a17c",
+      "size": 15747
+    },
+    "assets/audio/voice/en/wakeSorciere.mp3": {
+      "sha256": "4d77a0b414d2bd93c252548fe2502bb79fa5cd787743d77db206d88d99b8f26d",
+      "size": 13067
+    },
+    "assets/audio/voice/en/wakeVoleur.mp3": {
+      "sha256": "5444fadb02f5dfdc1220242ffaca917f76acb73fe28490cbe722a21aed2fdb86",
+      "size": 12963
+    },
+    "assets/audio/voice/en/wakeVoyante.mp3": {
+      "sha256": "58070844a2ff7abbdd240161ea24d713c056557a2b24713b6269651ba4ba1030",
+      "size": 13302
+    },
+    "assets/audio/voice/fr/dayBreaks.mp3": {
+      "sha256": "7e7d85429ccc9f53a578b4db3dbba94826f864706d2121c34fefc5387e473cc5",
+      "size": 13324
+    },
+    "assets/audio/voice/fr/loversReveal.mp3": {
+      "sha256": "141f35f46564b1d32cac5c299a9c3cf8829dcbe71d737be4277ed7a25cc86bcf",
+      "size": 125350
+    },
+    "assets/audio/voice/fr/nightFalls.mp3": {
+      "sha256": "eadaee0fa148f6a890b47e33ed44741bafd3f96ba0fd7b4c91b7f44be9784c20",
+      "size": 15954
+    },
+    "assets/audio/voice/fr/sleepCorbeau.mp3": {
+      "sha256": "12e3b4141f0ef9993d164a5c9cfa518c51a76e782c9a60410031566d8ed4e77b",
+      "size": 17471
+    },
+    "assets/audio/voice/fr/sleepCupidon.mp3": {
+      "sha256": "9cb984874c1fa3d7ba4fa43421d8ea940660eb1316e9535f3c7867698716198f",
+      "size": 14940
+    },
+    "assets/audio/voice/fr/sleepEnfantSauvage.mp3": {
+      "sha256": "a545f84cf41ef14d72db972a4a6fdaaa937386d0044df3fc5f745eb261d62036",
+      "size": 20153
+    },
+    "assets/audio/voice/fr/sleepGrandMechantLoup.mp3": {
+      "sha256": "3fbbb55e1115cbcef0e7d4ee95fa9e4a9c326feaf86015c3fc0db3ac35950d64",
+      "size": 20878
+    },
+    "assets/audio/voice/fr/sleepInfectPereDesLoups.mp3": {
+      "sha256": "457b313513890b5a77a39561d5a3e6b00b08ad2aa9192d48581997547190e836",
+      "size": 22286
+    },
+    "assets/audio/voice/fr/sleepLoupBlanc.mp3": {
+      "sha256": "1ccd24805968e6402eb2a6a9296e30386ce3e8794cff04ef45a97b2ce5ef514f",
+      "size": 21766
+    },
+    "assets/audio/voice/fr/sleepLoups.mp3": {
+      "sha256": "0af33e07488e8efbf520d08985e1f20384589b88cbd96239455f0ebf2df26723",
+      "size": 19732
+    },
+    "assets/audio/voice/fr/sleepRenard.mp3": {
+      "sha256": "2acaa6811b1b9079acb5fdbbb36de60fd50c8fe5daa55e32dc00a58caf177225",
+      "size": 17417
+    },
+    "assets/audio/voice/fr/sleepSalvateur.mp3": {
+      "sha256": "610f68e2fc3058391402c8a00fe1aa320b608c03d430f2c17b29897dba8dda4b",
+      "size": 20963
+    },
+    "assets/audio/voice/fr/sleepSorciere.mp3": {
+      "sha256": "d466c403bab376215681aa8cdca7c58843d2bdeea8ccd79880ba6d6c8c655807",
+      "size": 18514
+    },
+    "assets/audio/voice/fr/sleepVoleur.mp3": {
+      "sha256": "df403335a32ba8d57b339ff2be815a7f36fe2eb5fa5fe2cae4a8c1d5e98c533f",
+      "size": 16609
+    },
+    "assets/audio/voice/fr/sleepVoyante.mp3": {
+      "sha256": "3c08f2ea6a8c838f7464d5dbfe11b56c8a0f9713fe3963d57bd37ac25f4be300",
+      "size": 18667
+    },
+    "assets/audio/voice/fr/wakeCorbeau.mp3": {
+      "sha256": "9f401f8001b5ba37b13b30e610114948a63f7ee8a72b1b3346e0901c4acb1889",
+      "size": 16687
+    },
+    "assets/audio/voice/fr/wakeCupidon.mp3": {
+      "sha256": "c94f89e2d09e001586a816c0630a76dd47e319bdecf4fcec3f0bc38f263a6262",
+      "size": 15777
+    },
+    "assets/audio/voice/fr/wakeEnfantSauvage.mp3": {
+      "sha256": "9dbd7d156d43a0e60ccad2ac09ae54c5f99b1fdd7456bbaf362cd02910f49473",
+      "size": 20957
+    },
+    "assets/audio/voice/fr/wakeGrandMechantLoup.mp3": {
+      "sha256": "950af378d33e99380df6e4380bcedce8d01253b27f8080d28202a61e981b4219",
+      "size": 21328
+    },
+    "assets/audio/voice/fr/wakeInfectPereDesLoups.mp3": {
+      "sha256": "bedaa60b69056f222704f31b2106ccda38c63549a5b08b77085e969b24a67b80",
+      "size": 22549
+    },
+    "assets/audio/voice/fr/wakeLoupBlanc.mp3": {
+      "sha256": "913125430612ddc843f8048701b52f5d6e5336d5dcb043cebdf0edaee27d6b46",
+      "size": 24074
+    },
+    "assets/audio/voice/fr/wakeLoups.mp3": {
+      "sha256": "1296d91b989dbcf87b31f1597538646ae13c0df527f894b4d8e199879211d2b2",
+      "size": 17645
+    },
+    "assets/audio/voice/fr/wakeRenard.mp3": {
+      "sha256": "bfd3c802b8f770d17f1b712650ed2b221962ddaea6f4884180e3295f4ffa73d8",
+      "size": 17440
+    },
+    "assets/audio/voice/fr/wakeSalvateur.mp3": {
+      "sha256": "8d76d74e398487cf8a485b066d1b41232b7baf456e4c7e88e5e48e2dcdc19bb0",
+      "size": 20100
+    },
+    "assets/audio/voice/fr/wakeSorciere.mp3": {
+      "sha256": "a4b99007fc239eab05db377a9fa0d18861f4cf95642c211622066df4d246e4f3",
+      "size": 19346
+    },
+    "assets/audio/voice/fr/wakeVoleur.mp3": {
+      "sha256": "f56e1bc65bd68ef31f2a7d987afb4aaf9f269427546df324390a9c6ca36eed16",
+      "size": 16297
+    },
+    "assets/audio/voice/fr/wakeVoyante.mp3": {
+      "sha256": "b452d408e4972621d8b46ac4259082cefce3e5a7b5948f5a7281dd12fcca7396",
+      "size": 18405
+    }
+  }
+}

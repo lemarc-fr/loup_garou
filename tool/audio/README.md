@@ -19,6 +19,7 @@ musique d'ambiance (activées ou non), volume de la musique et des bruitages.
 - [Fichiers attendus](#fichiers-attendus)
 - [Voix du narrateur : 4 méthodes](#voix-du-narrateur--4-méthodes)
 - [Musique d'ambiance et bruitages](#musique-dambiance-et-bruitages)
+- [Publier de nouvelles pistes sans republier l'app](#publier-de-nouvelles-pistes-sans-republier-lapp)
 - [Vérifier](#vérifier)
 - [Limites connues](#limites-connues)
 
@@ -41,7 +42,11 @@ Les prompts prêts à copier-coller sont dans [prompts.md](prompts.md).
 - **Noms** : exactement ceux de la liste, majuscules comprises
   (`wakeVoyante.mp3`, pas `wakevoyante.mp3`).
 - Les fichiers sont intégrés à l'app **au moment du build** : après en avoir
-  ajouté, relance `flutter run` (un hot reload ne suffit pas).
+  ajouté, relance `flutter run` (un hot reload ne suffit pas). Les apps déjà
+  installées les récupèrent aussi depuis GitHub, voir
+  [plus bas](#publier-de-nouvelles-pistes-sans-republier-lapp).
+- Après chaque ajout ou modification, mets à jour le manifeste :
+  `dart run tool/audio/update_manifest.dart`.
 
 ### La liste des phrases
 
@@ -269,6 +274,39 @@ Garde 4 secondes, fondu de sortie sur la dernière, volume uniformisé :
 ffmpeg -i hurlement_source.wav -t 4 -af "afade=t=out:st=3:d=1,loudnorm=I=-16:TP=-1.5:LRA=11" -codec:a libmp3lame -q:a 4 assets/audio/sfx/howl.mp3
 ffmpeg -i coq_source.wav -t 4 -af "afade=t=out:st=3:d=1,loudnorm=I=-16:TP=-1.5:LRA=11" -codec:a libmp3lame -q:a 4 assets/audio/sfx/daybreak.mp3
 ```
+
+---
+
+## Publier de nouvelles pistes sans republier l'app
+
+L'app embarque toutes ses pistes : elle joue même hors ligne. Mais à chaque
+démarrage, en fond et sans rien bloquer, elle lit
+`assets/audio/manifest.json` sur la branche `main` de GitHub (via
+`raw.githubusercontent.com`) et télécharge chaque piste nouvelle ou
+différente de celle qu'elle embarque. Ces pistes sont gardées dans le
+téléphone et jouées à la place des pistes embarquées, aux lancements
+suivants aussi, même hors ligne.
+
+Pour publier une piste (une voix refaite, une nouvelle musique…) :
+
+1. Remplace ou ajoute le fichier dans `assets/audio/`, avec le nom attendu.
+2. `dart run tool/audio/update_manifest.dart` (empreinte SHA-256 de chaque
+   piste ; `flutter test` signale un manifeste oublié).
+3. Commit et push sur `main`. Le cache de GitHub peut mettre jusqu'à 5 min
+   à servir le nouveau manifeste ; la piste est alors jouée au démarrage
+   suivant de l'app, dès qu'elle est téléchargée.
+
+Bon à savoir :
+
+- Seules les pistes que la version installée sait jouer sont téléchargées
+  (phrases, bruitages et musique qu'elle connaît, dans ses langues). Une
+  phrase d'un nouveau rôle n'arrive qu'avec la mise à jour de l'app.
+- Chaque fichier est vérifié (taille et empreinte) avant d'être utilisé.
+- Une piste retirée de GitHub, ou que la nouvelle version de l'app embarque
+  déjà, est effacée du téléphone.
+- Sur le **web**, rien à faire : le site est redéployé à chaque push et a
+  donc toujours les dernières pistes.
+- Code : `lib/services/audio_updates.dart`.
 
 ---
 

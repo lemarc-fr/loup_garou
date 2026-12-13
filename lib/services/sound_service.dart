@@ -6,6 +6,7 @@ import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
+import 'audio_updates.dart';
 import 'narration_script.dart';
 
 /// Joue la bande-son décidée par [NarrationScript] : phrases du narrateur,
@@ -13,7 +14,8 @@ import 'narration_script.dart';
 ///
 /// Chaque phrase est lue depuis son fichier audio
 /// (`assets/audio/voice/<langue>/<nom>.mp3`, voir tool/audio/README.md ;
-/// test/services/voice_assets_test.dart vérifie qu'aucun ne manque).
+/// test/services/voice_assets_test.dart vérifie qu'aucun ne manque), ou
+/// depuis sa version plus récente téléchargée par [AudioUpdates].
 /// Un fichier absent est simplement passé sous silence, comme la musique
 /// et les bruitages.
 ///
@@ -24,9 +26,6 @@ import 'narration_script.dart';
 class SoundService {
   /// Pendant une phrase, la musique tombe à cette fraction de son volume.
   static const _duckRatio = 0.35;
-
-  /// mp3 en priorité ; pas d'ogg, illisible sur iOS.
-  static const _extensions = ['mp3', 'm4a', 'wav'];
 
   /// Filet de sécurité : un fichier qui ne signale jamais
   /// sa fin ne doit pas bloquer la suite de la nuit.
@@ -61,6 +60,11 @@ class SoundService {
   AudioPlayer? _musicPlayer;
   Set<String>? _audioAssets;
   bool _disposed = false;
+
+  final AudioUpdates _updates;
+
+  SoundService({AudioUpdates? updates})
+      : _updates = updates ?? AudioUpdates.instance;
 
   void configure({
     required bool voiceEnabled,
@@ -158,15 +162,15 @@ class SoundService {
       case PlaySfx(:final effect):
         // Volume à zéro : bruitages coupés.
         if (_sfxVolume <= 0) return;
-        final asset = await _findAsset('assets/audio/sfx/${effect.name}');
-        if (asset != null) {
-          await _withMusicDucked(() => _playClip(asset, volume: _sfxVolume));
+        final source = await _findSource(AudioPaths.sfx(effect));
+        if (source != null) {
+          await _withMusicDucked(() => _playClip(source, volume: _sfxVolume));
         }
       case SpeakCue(:final cue):
         if (!_voiceEnabled) return;
-        final asset =
-            await _findAsset('assets/audio/voice/$_languageCode/${cue.name}');
-        if (asset != null) await _withMusicDucked(() => _playClip(asset));
+        final source =
+            await _findSource(AudioPaths.voice(_languageCode, cue));
+        if (source != null) await _withMusicDucked(() => _playClip(source));
     }
   }
 
@@ -183,13 +187,16 @@ class SoundService {
   // Fichiers audio
   // -------------------------------------------------------------------------
 
-  /// Clé d'asset de [basePath] avec la première extension disponible, ou
-  /// null si aucun fichier n'a été ajouté pour lui.
-  Future<String?> _findAsset(String basePath) async {
+  /// Fichier à lire pour [basePath] (chemin sans extension) : sa version
+  /// téléchargée si elle existe, sinon l'asset embarqué avec la première
+  /// extension disponible, ou null si aucun fichier n'a été ajouté pour lui.
+  Future<Source?> _findSource(String basePath) async {
+    final track = _updates.trackFor(basePath);
+    if (track != null) return DeviceFileSource(track.file.path);
     final assets = _audioAssets ??= await _loadAudioAssets();
-    for (final ext in _extensions) {
+    for (final ext in AudioPaths.extensions) {
       final key = '$basePath.$ext';
-      if (assets.contains(key)) return key;
+      if (assets.contains(key)) return _source(key);
     }
     return null;
   }
@@ -221,7 +228,7 @@ class SoundService {
     return player;
   }
 
-  Future<void> _playClip(String assetKey, {double volume = 1}) async {
+  Future<void> _playClip(Source source, {double volume = 1}) async {
     final player = _voicePlayer ??= await _createPlayer(ReleaseMode.stop);
     // Voix et bruitages partagent ce lecteur : chacun son volume.
     await player.setVolume(volume);
@@ -232,7 +239,7 @@ class SoundService {
         .then<void>((_) {})
         .timeout(_clipTimeout, onTimeout: () {})
         .catchError((Object _) {});
-    await player.play(_source(assetKey));
+    await player.play(source);
     await _interruptible(completed);
   }
 
@@ -253,13 +260,13 @@ class SoundService {
     }
 
     try {
-      final asset = await _findAsset('assets/audio/music/night');
-      if (asset == null || !_musicPlaying) return;
+      final source = await _findSource(AudioPaths.music);
+      if (source == null || !_musicPlaying) return;
       final player = _musicPlayer ??= await _createPlayer(ReleaseMode.loop);
       _fadeTimer?.cancel();
       _currentMusicVolume = 0;
       await player.setVolume(0);
-      await player.play(_source(asset));
+      await player.play(source);
       if (!_musicPlaying) {
         // Arrêtée pendant qu'on la lançait.
         await player.stop();

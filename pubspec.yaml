@@ -32,6 +32,13 @@ dependencies:
   # Son de la nuit : fichiers audio (voix, musique d'ambiance, bruitages)
   audioplayers: ^6.8.1
 
+  # Pistes audio plus récentes que celles embarquées : téléchargées au
+  # démarrage depuis GitHub (voir lib/services/audio_updates.dart), gardées
+  # dans le dossier de l'app et vérifiées par leur empreinte SHA-256.
+  http: ^1.6.0
+  path_provider: ^2.1.6
+  crypto: ^3.0.7
+
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -63,6 +70,9 @@ flutter:
     - assets/audio/voice/en/
     - assets/audio/music/
     - assets/audio/sfx/
+    # Empreinte de chaque piste ci-dessus (tool/audio/update_manifest.dart) :
+    # comparée au manifeste de GitHub pour savoir quoi télécharger.
+    - assets/audio/manifest.json
     # Polices embarquées (Cinzel, Work Sans) : google_fonts les prend ici au
     # lieu de les télécharger au premier lancement. Une graisse utilisée par
     # le thème mais absente d'ici fait échouer
