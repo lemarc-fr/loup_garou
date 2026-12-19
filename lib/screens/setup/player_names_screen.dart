@@ -90,6 +90,8 @@ class _PlayerNamesScreenState extends State<PlayerNamesScreen> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final loc = AppLocalizations.of(context)!;
+    // Partie avec narrateur : il notera ensuite la carte de chaque joueur.
+    final narrator = context.read<GameProvider>().draftNarratorMode;
 
     return Scaffold(
       appBar: AppBar(title: FitWordsText(loc.playerNamesTitle, maxLines: 1, minScale: 0.5)),
@@ -99,7 +101,9 @@ class _PlayerNamesScreenState extends State<PlayerNamesScreen> {
             Padding(
               padding: const EdgeInsets.fromLTRB(24, 8, 24, 12),
               child: Text(
-                loc.playerNamesInstruction,
+                narrator
+                    ? loc.narratorPlayerNamesInstruction
+                    : loc.playerNamesInstruction,
                 style: theme.textTheme.bodyMedium?.copyWith(
                     color: AppColors.moonlight.withValues(alpha: 0.75)),
               ),
@@ -168,7 +172,9 @@ class _PlayerNamesScreenState extends State<PlayerNamesScreen> {
                 width: double.infinity,
                 child: ElevatedButton(
                   onPressed: _submit,
-                  child: Text(loc.dealRolesButton),
+                  child: Text(narrator
+                      ? loc.narratorRecordCardsButton
+                      : loc.dealRolesButton),
                 ),
               ),
             ),

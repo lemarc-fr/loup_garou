@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import '../providers/game_provider.dart';
 import '../widgets/narration_host.dart';
 import 'game/game_main_screen.dart';
+import 'setup/narrator_cards_screen.dart';
 import 'setup/player_count_screen.dart';
 import 'setup/player_names_screen.dart';
 import 'setup/role_reveal_screen.dart';
@@ -43,7 +44,10 @@ class GameFlowScreen extends StatelessWidget {
           return const RoleSelectionScreen();
         case SetupStep.names:
           return const PlayerNamesScreen();
+        case SetupStep.cards:
+          return const NarratorCardsScreen();
         case SetupStep.reveal:
+        case SetupStep.narratorHandBack:
         case SetupStep.done:
           return const PlayerCountScreen();
       }
@@ -51,6 +55,9 @@ class GameFlowScreen extends StatelessWidget {
 
     if (gp.setupStep == SetupStep.reveal) {
       return const RoleRevealScreen();
+    }
+    if (gp.setupStep == SetupStep.narratorHandBack) {
+      return const NarratorHandBackScreen();
     }
 
     return const GameMainScreen();

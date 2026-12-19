@@ -2585,6 +2585,18 @@ abstract class AppLocalizations {
   /// **'Si activé, l\'annonce de chaque mort précise comment le joueur est mort (dévoré par les Loups-Garous, empoisonné par la Sorcière...). Sinon, seuls son nom et son rôle sont révélés.'**
   String get settingRevealDeathCauseDescription;
 
+  /// Libellé de l'option qui affiche les phrases du narrateur (partie avec narrateur).
+  ///
+  /// In fr, this message translates to:
+  /// **'Phrases à dire'**
+  String get settingNarratorShowScriptLabel;
+
+  /// Description de l'option qui affiche les phrases du narrateur.
+  ///
+  /// In fr, this message translates to:
+  /// **'Si activé, les écrans d\'une partie avec narrateur affichent aussi les phrases à dire à voix haute (« La Voyante se réveille. »...). Désactivé par défaut : le narrateur sait ce qu\'il fait.'**
+  String get settingNarratorShowScriptDescription;
+
   /// Rubrique des réglages : déroulé de la nuit, annonces.
   ///
   /// In fr, this message translates to:
@@ -2620,6 +2632,12 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Autres rôles'**
   String get settingCategoryOtherRoles;
+
+  /// Rubrique des réglages pour les parties avec narrateur.
+  ///
+  /// In fr, this message translates to:
+  /// **'Partie avec narrateur'**
+  String get settingCategoryNarrator;
 
   /// Bandeau de l'écran des réglages ouvert pendant une partie.
   ///
@@ -2836,6 +2854,264 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'{count, plural, =0{aucune carte} =1{1 carte} other{{count} cartes}}'**
   String roleSelectionCampCardCount(int count);
+
+  /// Accueil : nouvelle partie menée par un narrateur humain qui garde le téléphone
+  ///
+  /// In fr, this message translates to:
+  /// **'Partie avec narrateur'**
+  String get narratorGameButton;
+
+  /// Titre du choix du nombre de joueurs, pour une partie avec narrateur
+  ///
+  /// In fr, this message translates to:
+  /// **'Partie avec narrateur'**
+  String get narratorGameTitle;
+
+  /// Explication du mode narrateur, sous le choix du nombre de joueurs
+  ///
+  /// In fr, this message translates to:
+  /// **'Une personne mène la partie sans jouer et garde le téléphone : il lui indique chaque étape, retient la carte de chaque joueur et permet de jouer un vrai Cupidon. Ne compte ici que les joueurs, sans le narrateur.'**
+  String get narratorModeExplanation;
+
+  /// Consigne de la saisie des prénoms, partie avec narrateur
+  ///
+  /// In fr, this message translates to:
+  /// **'Entre le prénom de chaque joueur, sans le narrateur, dans l\'ordre où ils sont assis autour de la table.'**
+  String get narratorPlayerNamesInstruction;
+
+  /// Bouton de fin de saisie des prénoms, partie avec narrateur : passe à la saisie des cartes
+  ///
+  /// In fr, this message translates to:
+  /// **'Noter les cartes'**
+  String get narratorRecordCardsButton;
+
+  /// Titre de l'écran où le narrateur note la carte de chaque joueur, et de son aide-mémoire en partie
+  ///
+  /// In fr, this message translates to:
+  /// **'Cartes des joueurs'**
+  String get narratorCardsTitle;
+
+  /// Consigne de l'écran des cartes des joueurs (narrateur)
+  ///
+  /// In fr, this message translates to:
+  /// **'Distribue les cartes, puis note celle de chaque joueur en touchant son prénom. Sans cartes, le téléphone peut les tirer au sort.'**
+  String get narratorCardsInstruction;
+
+  /// Nombre de cartes déjà notées par le narrateur
+  ///
+  /// In fr, this message translates to:
+  /// **'{done} / {total} cartes notées'**
+  String narratorCardsProgress(int done, int total);
+
+  /// Joueur dont la carte n'est pas encore notée
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisir sa carte'**
+  String get narratorCardsChoose;
+
+  /// Tire au sort les cartes des joueurs qui n'en ont pas encore
+  ///
+  /// In fr, this message translates to:
+  /// **'Tirer au sort'**
+  String get narratorCardsDrawButton;
+
+  /// Info-bulle du bouton qui efface les cartes notées
+  ///
+  /// In fr, this message translates to:
+  /// **'Effacer toutes les cartes'**
+  String get narratorCardsClearTooltip;
+
+  /// Avec le Voleur, avant que toutes les cartes soient notées
+  ///
+  /// In fr, this message translates to:
+  /// **'Les 2 cartes qui restent iront au centre de la table, pour le Voleur.'**
+  String get narratorCardsTableHint;
+
+  /// Les cartes restées au centre de la table pour le Voleur
+  ///
+  /// In fr, this message translates to:
+  /// **'Au centre de la table : {cards}'**
+  String narratorCardsTableCards(String cards);
+
+  /// Titre de la liste des cartes à attribuer à un joueur
+  ///
+  /// In fr, this message translates to:
+  /// **'Carte de {name}'**
+  String narratorCardsPickerTitle(String name);
+
+  /// Nombre d'exemplaires d'une carte encore à attribuer
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =0{Plus aucune} =1{1 restante} other{{count} restantes}}'**
+  String narratorCardsLeft(int count);
+
+  /// Efface la carte notée pour un joueur
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirer sa carte'**
+  String get narratorCardsRemoveCard;
+
+  /// Toutes les cartes sont notées : la première nuit commence
+  ///
+  /// In fr, this message translates to:
+  /// **'Commencer la partie'**
+  String get narratorStartGameButton;
+
+  /// Sans vraies cartes : le téléphone passe de main en main pour que chacun découvre son rôle
+  ///
+  /// In fr, this message translates to:
+  /// **'Montrer à chacun son rôle sur le téléphone'**
+  String get narratorRevealOnPhoneButton;
+
+  /// Après la découverte des rôles sur le téléphone, partie avec narrateur
+  ///
+  /// In fr, this message translates to:
+  /// **'Rends le téléphone au narrateur'**
+  String get narratorHandBackTitle;
+
+  /// Après la découverte des rôles sur le téléphone, partie avec narrateur
+  ///
+  /// In fr, this message translates to:
+  /// **'Tout le monde connaît son rôle. Désormais, seul le narrateur regarde l\'écran.'**
+  String get narratorHandBackBody;
+
+  /// Le narrateur a repris le téléphone
+  ///
+  /// In fr, this message translates to:
+  /// **'Je suis le narrateur'**
+  String get narratorHandBackConfirmButton;
+
+  /// Le narrateur lance la première nuit
+  ///
+  /// In fr, this message translates to:
+  /// **'Commencer la nuit'**
+  String get narratorStartNightButton;
+
+  /// Introduction de l'aide-mémoire des cartes du narrateur
+  ///
+  /// In fr, this message translates to:
+  /// **'Rien que pour le narrateur : la carte de chaque joueur, dans l\'ordre de la table, et ce que le village ignore encore.'**
+  String get narratorPlayersIntro;
+
+  /// Bandeau d'un écran de résultat que le narrateur montre à un joueur (nom du rôle ou du joueur).
+  ///
+  /// In fr, this message translates to:
+  /// **'À montrer à : {name}'**
+  String narratorShowTo(String name);
+
+  /// En-tête d'un écran de rôle (partie avec narrateur) quand aucun joueur vivant n'a ce rôle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Personne : ce rôle est mort ou hors jeu.'**
+  String get narratorNobody;
+
+  /// Partie avec narrateur : au-dessus des phrases à dire à voix haute
+  ///
+  /// In fr, this message translates to:
+  /// **'À dire'**
+  String get narratorSayLabel;
+
+  /// Une phrase à dire à voix haute, entre guillemets
+  ///
+  /// In fr, this message translates to:
+  /// **'« {line} »'**
+  String narratorQuote(String line);
+
+  /// Partie avec narrateur : au-dessus des joueurs qu'il réveille
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{Joueur concerné} other{Joueurs concernés}}'**
+  String narratorConcernedPlayers(int count);
+
+  /// Tombée de la nuit, partie avec narrateur
+  ///
+  /// In fr, this message translates to:
+  /// **'Demande à tout le village de fermer les yeux, puis continue.'**
+  String get narratorNightIntroInstruction;
+
+  /// Phrase du narrateur pour réveiller les Amoureux
+  ///
+  /// In fr, this message translates to:
+  /// **'Je vais toucher l\'épaule des deux Amoureux. Ouvrez les yeux, reconnaissez-vous, puis rendormez-vous.'**
+  String get narratorLoversScript;
+
+  /// Consigne au narrateur pour réveiller les Amoureux
+  ///
+  /// In fr, this message translates to:
+  /// **'Touche l\'épaule des deux Amoureux ci-dessous. Attends qu\'ils se soient reconnus et rendormis.'**
+  String get narratorLoversInstruction;
+
+  /// Fin du réveil des Amoureux, partie avec narrateur
+  ///
+  /// In fr, this message translates to:
+  /// **'Les Amoureux se sont rendormis'**
+  String get narratorLoversDoneButton;
+
+  /// Faux tour d'un rôle sans pouvoir, partie avec narrateur
+  ///
+  /// In fr, this message translates to:
+  /// **'Appelle-le quand même, pour que personne ne devine qu\'il n\'a plus rien à faire. Laisse passer quelques secondes avant de le rendormir.'**
+  String get narratorFakeTurnInstruction;
+
+  /// Aide-mémoire du narrateur : joueur mort
+  ///
+  /// In fr, this message translates to:
+  /// **'Mort'**
+  String get narratorBadgeDead;
+
+  /// Aide-mémoire du narrateur : maire
+  ///
+  /// In fr, this message translates to:
+  /// **'Maire'**
+  String get narratorBadgeMayor;
+
+  /// Aide-mémoire du narrateur : l'autre Amoureux
+  ///
+  /// In fr, this message translates to:
+  /// **'Amoureux de {name}'**
+  String narratorBadgeLover(String name);
+
+  /// Aide-mémoire du narrateur : infecté par l'Infect Père des Loups
+  ///
+  /// In fr, this message translates to:
+  /// **'Infecté'**
+  String get narratorBadgeInfected;
+
+  /// Aide-mémoire du narrateur : modèle choisi par l'Enfant Sauvage {name}
+  ///
+  /// In fr, this message translates to:
+  /// **'Modèle de {name}'**
+  String narratorBadgeWildChildModel(String name);
+
+  /// Aide-mémoire du narrateur : le Salvateur ne peut pas le protéger deux nuits de suite
+  ///
+  /// In fr, this message translates to:
+  /// **'Dernier protégé du Salvateur'**
+  String get narratorBadgeProtected;
+
+  /// Aide-mémoire du narrateur : deux voix contre lui au prochain vote
+  ///
+  /// In fr, this message translates to:
+  /// **'Maudit par le Corbeau'**
+  String get narratorBadgeCursed;
+
+  /// Aide-mémoire du narrateur : a perdu son droit de vote (Idiot du Village)
+  ///
+  /// In fr, this message translates to:
+  /// **'Ne vote plus'**
+  String get narratorBadgeNoVote;
+
+  /// Aide-mémoire du narrateur : rôle avant une mutation
+  ///
+  /// In fr, this message translates to:
+  /// **'ex-{role}'**
+  String narratorFormerRole(String role);
+
+  /// Aide-mémoire du narrateur : carte reçue, quand elle diffère du rôle actuel
+  ///
+  /// In fr, this message translates to:
+  /// **'carte : {role}'**
+  String narratorCardLabel(String role);
 }
 
 class _AppLocalizationsDelegate

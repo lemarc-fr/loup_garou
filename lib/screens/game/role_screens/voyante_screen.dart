@@ -48,6 +48,8 @@ class _VoyanteContentState extends State<_VoyanteContent> {
       return RoleScreenFrame(
         title: loc.voyanteTitle,
         accent: RoleId.voyante.info.accent,
+        // Avec narrateur : il montre le rôle découvert à la Voyante.
+        showTo: loc.roleName(RoleId.voyante),
         child: Column(
           children: [
             // Le contenu défile au besoin ; le bouton reste en bas.

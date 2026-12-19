@@ -5,6 +5,8 @@ import '../screens/settings/game_settings_screen.dart';
 import '../theme/app_theme.dart';
 import 'game_progress_sheet.dart';
 import 'game_roles_sheet.dart';
+import 'narrator_players_sheet.dart';
+import 'narrator_support.dart';
 
 /// Barre d'outils affichée en haut de chaque écran de partie (voir
 /// GameMainScreen) : retour à gauche ; rôles de la partie, réglages, résumé
@@ -36,6 +38,16 @@ class GameToolbar extends StatelessWidget {
               ),
             ),
           const Spacer(),
+          // Partie avec narrateur : la carte de chaque joueur.
+          if (isNarratorGame(context)) ...[
+            ToolbarPill(
+              tooltip: loc.narratorCardsTitle,
+              onTap: () => showNarratorPlayersSheet(context),
+              child: const Icon(Icons.badge_outlined,
+                  size: 20, color: AppColors.lantern),
+            ),
+            const SizedBox(width: 6),
+          ],
           ToolbarPill(
             tooltip: loc.gameRolesTooltip,
             onTap: () => showGameRolesSheet(context),

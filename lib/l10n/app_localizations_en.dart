@@ -1480,6 +1480,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'If on, each death announcement tells how the player died (devoured by the Werewolves, poisoned by the Witch...). Otherwise only their name and role are revealed.';
 
   @override
+  String get settingNarratorShowScriptLabel => 'Lines to say';
+
+  @override
+  String get settingNarratorShowScriptDescription =>
+      'If on, the screens of a game with a narrator also show the lines to say out loud (“The Seer wakes up.”...). Off by default: the narrator knows what to do.';
+
+  @override
   String get settingCategoryNight => 'Night and announcements';
 
   @override
@@ -1496,6 +1503,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingCategoryOtherRoles => 'Other roles';
+
+  @override
+  String get settingCategoryNarrator => 'Game with a narrator';
 
   @override
   String get settingsInGameNotice =>
@@ -1654,5 +1664,180 @@ class AppLocalizationsEn extends AppLocalizations {
       zero: 'no cards',
     );
     return '$_temp0';
+  }
+
+  @override
+  String get narratorGameButton => 'Game with a narrator';
+
+  @override
+  String get narratorGameTitle => 'Game with a narrator';
+
+  @override
+  String get narratorModeExplanation =>
+      'Someone runs the game without playing and keeps the phone: it shows them every step, remembers each player\'s card and lets you play a real Cupid. Only count the players here, not the narrator.';
+
+  @override
+  String get narratorPlayerNamesInstruction =>
+      'Enter each player\'s name, without the narrator, in the order they sit around the table.';
+
+  @override
+  String get narratorRecordCardsButton => 'Record the cards';
+
+  @override
+  String get narratorCardsTitle => 'Players\' cards';
+
+  @override
+  String get narratorCardsInstruction =>
+      'Deal the cards, then tap each player\'s name to record theirs. No cards? The phone can draw them at random.';
+
+  @override
+  String narratorCardsProgress(int done, int total) {
+    return '$done / $total cards recorded';
+  }
+
+  @override
+  String get narratorCardsChoose => 'Choose their card';
+
+  @override
+  String get narratorCardsDrawButton => 'Draw at random';
+
+  @override
+  String get narratorCardsClearTooltip => 'Clear all cards';
+
+  @override
+  String get narratorCardsTableHint =>
+      'The 2 cards left over go in the middle of the table, for the Thief.';
+
+  @override
+  String narratorCardsTableCards(String cards) {
+    return 'In the middle of the table: $cards';
+  }
+
+  @override
+  String narratorCardsPickerTitle(String name) {
+    return '$name\'s card';
+  }
+
+  @override
+  String narratorCardsLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count left',
+      one: '1 left',
+      zero: 'None left',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get narratorCardsRemoveCard => 'Remove their card';
+
+  @override
+  String get narratorStartGameButton => 'Start the game';
+
+  @override
+  String get narratorRevealOnPhoneButton =>
+      'Show each player their role on the phone';
+
+  @override
+  String get narratorHandBackTitle => 'Give the phone back to the narrator';
+
+  @override
+  String get narratorHandBackBody =>
+      'Everyone knows their role. From now on, only the narrator looks at the screen.';
+
+  @override
+  String get narratorHandBackConfirmButton => 'I am the narrator';
+
+  @override
+  String get narratorStartNightButton => 'Start the night';
+
+  @override
+  String get narratorPlayersIntro =>
+      'For the narrator only: each player\'s card, in seating order, and what the village does not know yet.';
+
+  @override
+  String narratorShowTo(String name) {
+    return 'Show to: $name';
+  }
+
+  @override
+  String get narratorNobody => 'Nobody: this role is dead or not in play.';
+
+  @override
+  String get narratorSayLabel => 'Say';
+
+  @override
+  String narratorQuote(String line) {
+    return '“$line”';
+  }
+
+  @override
+  String narratorConcernedPlayers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Players concerned',
+      one: 'Player concerned',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get narratorNightIntroInstruction =>
+      'Ask the whole village to close their eyes, then continue.';
+
+  @override
+  String get narratorLoversScript =>
+      'I will touch the shoulders of the two Lovers. Open your eyes, recognise each other, then go back to sleep.';
+
+  @override
+  String get narratorLoversInstruction =>
+      'Touch the shoulders of the two Lovers below. Wait until they have recognised each other and gone back to sleep.';
+
+  @override
+  String get narratorLoversDoneButton => 'The Lovers are asleep again';
+
+  @override
+  String get narratorFakeTurnInstruction =>
+      'Call them anyway, so nobody guesses they have nothing left to do. Let a few seconds pass before putting them back to sleep.';
+
+  @override
+  String get narratorBadgeDead => 'Dead';
+
+  @override
+  String get narratorBadgeMayor => 'Mayor';
+
+  @override
+  String narratorBadgeLover(String name) {
+    return 'In love with $name';
+  }
+
+  @override
+  String get narratorBadgeInfected => 'Infected';
+
+  @override
+  String narratorBadgeWildChildModel(String name) {
+    return '$name\'s role model';
+  }
+
+  @override
+  String get narratorBadgeProtected => 'Bodyguard\'s last protégé';
+
+  @override
+  String get narratorBadgeCursed => 'Cursed by the Raven';
+
+  @override
+  String get narratorBadgeNoVote => 'Can no longer vote';
+
+  @override
+  String narratorFormerRole(String role) {
+    return 'formerly $role';
+  }
+
+  @override
+  String narratorCardLabel(String role) {
+    return 'card: $role';
   }
 }

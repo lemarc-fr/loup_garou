@@ -10,6 +10,7 @@ import '../../../models/role.dart';
 import '../../../providers/game_provider.dart';
 import '../../../theme/app_theme.dart';
 import '../../../widgets/countdown_button.dart';
+import '../../../widgets/narrator_support.dart';
 import '../../../widgets/pass_device_gate.dart';
 import '../../../widgets/role_image.dart';
 import 'role_screen_chrome.dart';
@@ -84,6 +85,7 @@ class _FakeTurnContentState extends State<_FakeTurnContent> {
     final theme = Theme.of(context);
     final loc = AppLocalizations.of(context)!;
     final accent = widget.role.info.accent;
+    final narrator = isNarratorGame(context);
 
     final reason = switch (widget.phase) {
       GamePhase.nightSorciere => state.sorciereVieUsed && state.sorciereMortUsed
@@ -103,24 +105,37 @@ class _FakeTurnContentState extends State<_FakeTurnContent> {
             child: FillOrScroll(
               padding: const EdgeInsets.symmetric(vertical: 12),
               children: [
-                RoleImage(role: widget.role, size: 120),
-                const SizedBox(height: 24),
+                // Avec narrateur, le rôle est déjà en tête d'écran.
+                if (!narrator) ...[
+                  RoleImage(role: widget.role, size: 120),
+                  const SizedBox(height: 24),
+                ],
                 Text(reason,
                     style: theme.textTheme.titleLarge, textAlign: TextAlign.center),
                 const SizedBox(height: 16),
-                RoleInstructionCard(text: loc.fakeTurnInstruction, accent: accent),
+                RoleInstructionCard(
+                    text: narrator
+                        ? loc.narratorFakeTurnInstruction
+                        : loc.fakeTurnInstruction,
+                    accent: accent),
               ],
             ),
           ),
           const SizedBox(height: 12),
           SizedBox(
             width: double.infinity,
-            child: CountdownButton(
-              label: loc.fakeTurnWaitButton,
-              duration: _duration,
-              waitForEnd: true,
-              onPressed: gp.confirmFakeTurn,
-            ),
+            // Le narrateur choisit lui-même quand rendormir le rôle.
+            child: narrator
+                ? ElevatedButton(
+                    onPressed: gp.confirmFakeTurn,
+                    child: Text(loc.continueButtonLabel),
+                  )
+                : CountdownButton(
+                    label: loc.fakeTurnWaitButton,
+                    duration: _duration,
+                    waitForEnd: true,
+                    onPressed: gp.confirmFakeTurn,
+                  ),
           ),
         ],
       ),

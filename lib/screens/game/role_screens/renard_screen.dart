@@ -50,6 +50,8 @@ class _RenardContentState extends State<_RenardContent> {
       return RoleScreenFrame(
         title: loc.renardTitle,
         accent: accent,
+        // Avec narrateur : il montre le résultat au Renard.
+        showTo: loc.roleName(RoleId.renard),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [

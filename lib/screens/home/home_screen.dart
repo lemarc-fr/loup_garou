@@ -78,24 +78,7 @@ class HomeScreen extends StatelessWidget {
                       SizedBox(
                         width: double.infinity,
                         child: OutlinedButton.icon(
-                          onPressed: () async {
-                            final ok = await confirmAction(
-                              context,
-                              title: loc.abandonGameDialogTitle,
-                              message: loc.abandonGameDialogMessage,
-                              confirmLabel: loc.abandonGameConfirmLabel,
-                              destructive: true,
-                            );
-                            if (ok) {
-                              gameProvider.abandonGame();
-                              if (context.mounted) {
-                                Navigator.of(context).push(
-                                  MaterialPageRoute(
-                                      builder: (_) => const GameFlowScreen()),
-                                );
-                              }
-                            }
-                          },
+                          onPressed: () => _newGame(context, narrator: false),
                           icon: const Icon(Icons.refresh),
                           label: Text(loc.newGameButton),
                         ),
@@ -104,20 +87,22 @@ class HomeScreen extends StatelessWidget {
                       SizedBox(
                         width: double.infinity,
                         child: ElevatedButton.icon(
-                          // Une nouvelle partie démarre toujours au choix du
-                          // nombre de joueurs, même si une création avait été
-                          // abandonnée en cours de route.
-                          onPressed: () {
-                            gameProvider.startNewSetup();
-                            Navigator.of(context).push(
-                              MaterialPageRoute(
-                                  builder: (_) => const GameFlowScreen()),
-                            );
-                          },
+                          onPressed: () => _newGame(context, narrator: false),
                           icon: const Icon(Icons.play_arrow),
                           label: Text(loc.newGameButton),
                         ),
                       ),
+                    const SizedBox(height: 12),
+                    // Un narrateur humain mène la partie, le téléphone
+                    // l'aide (voir GameState.narratorMode).
+                    SizedBox(
+                      width: double.infinity,
+                      child: OutlinedButton.icon(
+                        onPressed: () => _newGame(context, narrator: true),
+                        icon: const Icon(Icons.record_voice_over_outlined),
+                        label: Text(loc.narratorGameButton),
+                      ),
+                    ),
                     const SizedBox(height: 12),
                     SizedBox(
                       width: double.infinity,
@@ -154,6 +139,30 @@ class HomeScreen extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+
+  /// Une nouvelle partie démarre toujours au choix du nombre de joueurs,
+  /// même si une création avait été abandonnée en cours de route. Une
+  /// partie en cours est d'abord abandonnée, après confirmation.
+  /// [narrator] : partie menée par un narrateur humain.
+  Future<void> _newGame(BuildContext context, {required bool narrator}) async {
+    final gameProvider = context.read<GameProvider>();
+    if (gameProvider.hasActiveGame) {
+      final loc = AppLocalizations.of(context)!;
+      final ok = await confirmAction(
+        context,
+        title: loc.abandonGameDialogTitle,
+        message: loc.abandonGameDialogMessage,
+        confirmLabel: loc.abandonGameConfirmLabel,
+        destructive: true,
+      );
+      if (!ok) return;
+    }
+    gameProvider.startNewSetup(narrator: narrator);
+    if (!context.mounted) return;
+    Navigator.of(context).push(
+      MaterialPageRoute(builder: (_) => const GameFlowScreen()),
     );
   }
 

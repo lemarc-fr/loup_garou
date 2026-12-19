@@ -57,26 +57,53 @@ class GameEngine {
 
   GameEngine({Random? random}) : _rng = random ?? Random();
 
+  /// Le hasard de la partie, pour les tirages faits hors du moteur (cartes
+  /// tirées au sort à la demande du narrateur).
+  Random get random => _rng;
+
   // ---------------------------------------------------------------------
   // Initialisation
   // ---------------------------------------------------------------------
 
+  /// [cards] : la carte de chaque joueur (même ordre que [playerNames]),
+  /// notée par le narrateur qui a distribué de vraies cartes ; tirées au
+  /// sort si null. Les cartes de la composition qui restent vont au centre
+  /// de la table, pour le Voleur. [narratorMode] : voir
+  /// GameState.narratorMode.
   GameState initGame(
-      GameConfig config,
-      List<String> playerNames,
-      GameSettings settings,
-      ) {
+    GameConfig config,
+    List<String> playerNames,
+    GameSettings settings, {
+    List<RoleId>? cards,
+    bool narratorMode = false,
+  }) {
     final pool = <RoleId>[];
     config.roleCounts.forEach((role, count) {
       for (var i = 0; i < count; i++) {
         pool.add(role);
       }
     });
-    pool.shuffle(_rng);
 
-    final hasVoleur = config.hasVoleur;
-    final tableCards = hasVoleur ? pool.sublist(pool.length - 2) : <RoleId>[];
-    final assignable = hasVoleur ? pool.sublist(0, pool.length - 2) : pool;
+    final List<RoleId> assignable;
+    final List<RoleId> tableCards;
+    if (cards != null) {
+      if (cards.length != playerNames.length) {
+        throw ArgumentError('Une carte par joueur attendue');
+      }
+      final left = [...pool];
+      for (final card in cards) {
+        if (!left.remove(card)) {
+          throw ArgumentError('Carte absente de la composition : $card');
+        }
+      }
+      assignable = cards;
+      tableCards = left;
+    } else {
+      pool.shuffle(_rng);
+      final hasVoleur = config.hasVoleur;
+      tableCards = hasVoleur ? pool.sublist(pool.length - 2) : <RoleId>[];
+      assignable = hasVoleur ? pool.sublist(0, pool.length - 2) : pool;
+    }
 
     final players = <Player>[
       for (var i = 0; i < playerNames.length; i++)
@@ -90,6 +117,7 @@ class GameEngine {
       players: players,
       settings: settings.copy(),
       phase: GamePhase.roleReveal,
+      narratorMode: narratorMode,
     );
     state.voleurTableCards = tableCards;
 
@@ -240,10 +268,15 @@ class GameEngine {
   /// protégé par son propre PassDeviceGate). Elle n'est PAS ajoutée après
   /// nightIntro (qui est déjà l'écran d'ouverture de la nuit) ni après le
   /// tout dernier bloc si la nuit ne comporte aucun rôle actif.
+  ///
+  /// Partie avec narrateur : pas de transition, le téléphone ne passe pas.
+  /// Le narrateur va d'un écran de rôle au suivant.
   List<GamePhase> buildNightQueue(GameState s) {
     final q = <GamePhase>[GamePhase.nightIntro];
 
-    void addSleep() => q.add(GamePhase.nightGoBackToSleep);
+    void addSleep() {
+      if (!s.narratorMode) q.add(GamePhase.nightGoBackToSleep);
+    }
 
     if (s.night == 1) {
       if (s.hasAliveRole(RoleId.voleur)) {
@@ -470,7 +503,11 @@ class GameEngine {
   void _rebuildRestOfNight(GameState s) {
     final played = s.phaseQueue.sublist(0, s.phaseIndex + 1);
     final rest = buildNightQueue(s).skip(1).toList(); // sans nightIntro
-    s.phaseQueue = [...played, GamePhase.nightGoBackToSleep, ...rest];
+    s.phaseQueue = [
+      ...played,
+      if (!s.narratorMode) GamePhase.nightGoBackToSleep,
+      ...rest,
+    ];
     // Résumé live : les étapes « à venir » pré-remplies ne sont plus les
     // bonnes.
     if (s.rounds.isNotEmpty) {

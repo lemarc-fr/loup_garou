@@ -6,6 +6,7 @@ import 'package:provider/provider.dart';
 import '../../models/role.dart';
 import '../../providers/game_provider.dart';
 import '../../theme/app_theme.dart';
+import '../../widgets/narrator_support.dart';
 import '../../widgets/pass_device_gate.dart';
 import '../../widgets/role_image.dart';
 import '../../widgets/fill_or_scroll.dart';
@@ -60,6 +61,20 @@ class _VillagePowerLossScreenState extends State<VillagePowerLossScreen> {
       final player = players[_index];
       final lostRole = lostRoleByPlayerId[player.id];
 
+      // Partie avec narrateur : le téléphone ne passe pas de main en main.
+      // Il le montre à chaque joueur vivant tour à tour, même rituel pour
+      // tous : ne le montrer qu'aux joueurs touchés trahirait leur pouvoir.
+      if (isNarratorGame(context)) {
+        return _PowerLossPrivateScreen(
+          key: ValueKey('power-loss-show-${player.id}'),
+          index: _index,
+          total: players.length,
+          lostRole: lostRole,
+          showTo: player.name,
+          onContinue: () => setState(() => _index++),
+        );
+      }
+
       return PassDeviceGate(
         // Une clé différente à chaque joueur : force une nouvelle
         // confirmation "c'est moi qui ai le téléphone" à chaque tour.
@@ -96,11 +111,16 @@ class _PowerLossPrivateScreen extends StatelessWidget {
   final RoleId? lostRole;
   final VoidCallback onContinue;
 
+  /// Partie avec narrateur : le joueur à qui il montre l'écran.
+  final String? showTo;
+
   const _PowerLossPrivateScreen({
+    super.key,
     required this.index,
     required this.total,
     required this.lostRole,
     required this.onContinue,
+    this.showTo,
   });
 
   @override
@@ -116,6 +136,10 @@ class _PowerLossPrivateScreen extends StatelessWidget {
           padding: EdgeInsets.all(screenGutter(context)),
           child: Column(
             children: [
+              if (showTo != null) ...[
+                NarratorShowBanner(to: showTo!, accent: AppColors.blood),
+                const SizedBox(height: 12),
+              ],
               LinearProgressIndicator(value: (index + 1) / total),
               const SizedBox(height: 8),
               Text(loc.powerLossPlayerCount(index + 1, total),

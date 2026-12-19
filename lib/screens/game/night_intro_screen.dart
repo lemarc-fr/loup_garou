@@ -5,6 +5,7 @@ import '../../../providers/game_provider.dart';
 import '../../../theme/app_theme.dart';
 import '../../widgets/fill_or_scroll.dart';
 import '../../widgets/fit_words_text.dart';
+import '../../widgets/narrator_support.dart';
 
 class NightIntroScreen extends StatelessWidget {
   const NightIntroScreen({super.key});
@@ -14,6 +15,7 @@ class NightIntroScreen extends StatelessWidget {
     final gp = context.read<GameProvider>();
     final theme = Theme.of(context);
     final loc = AppLocalizations.of(context)!;
+    final narrator = isNarratorGame(context);
 
     return Scaffold(
       body: SafeArea(
@@ -31,8 +33,15 @@ class NightIntroScreen extends StatelessWidget {
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 16),
+            if (narrator) ...[
+              // « Le village s'endort. »
+              NarratorScriptCard(lines: narratorLines(context)),
+              const SizedBox(height: 16),
+            ],
             Text(
-              loc.nightIntroSleepInstruction,
+              narrator
+                  ? loc.narratorNightIntroInstruction
+                  : loc.nightIntroSleepInstruction,
               style: theme.textTheme.bodyLarge,
               textAlign: TextAlign.center,
             ),

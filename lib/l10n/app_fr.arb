@@ -1859,6 +1859,14 @@
   "@settingRevealDeathCauseDescription": {
     "description": "Description de l'option d'annonce de la cause des morts."
   },
+  "settingNarratorShowScriptLabel": "Phrases à dire",
+  "@settingNarratorShowScriptLabel": {
+    "description": "Libellé de l'option qui affiche les phrases du narrateur (partie avec narrateur)."
+  },
+  "settingNarratorShowScriptDescription": "Si activé, les écrans d'une partie avec narrateur affichent aussi les phrases à dire à voix haute (« La Voyante se réveille. »...). Désactivé par défaut : le narrateur sait ce qu'il fait.",
+  "@settingNarratorShowScriptDescription": {
+    "description": "Description de l'option qui affiche les phrases du narrateur."
+  },
   "settingCategoryNight": "Nuit et annonces",
   "@settingCategoryNight": {
     "description": "Rubrique des réglages : déroulé de la nuit, annonces."
@@ -1882,6 +1890,10 @@
   "settingCategoryOtherRoles": "Autres rôles",
   "@settingCategoryOtherRoles": {
     "description": "Rubrique des réglages pour les autres rôles."
+  },
+  "settingCategoryNarrator": "Partie avec narrateur",
+  "@settingCategoryNarrator": {
+    "description": "Rubrique des réglages pour les parties avec narrateur."
   },
   "settingsInGameNotice": "Partie en cours : seules les options marquées ⚡ s'appliquent tout de suite. Les autres ne vaudront qu'à la prochaine partie.",
   "@settingsInGameNotice": {
@@ -2094,6 +2106,237 @@
     "placeholders": {
       "count": {
         "type": "int"
+      }
+    }
+  },
+  "narratorGameButton": "Partie avec narrateur",
+  "@narratorGameButton": {
+    "description": "Accueil : nouvelle partie menée par un narrateur humain qui garde le téléphone"
+  },
+  "narratorGameTitle": "Partie avec narrateur",
+  "@narratorGameTitle": {
+    "description": "Titre du choix du nombre de joueurs, pour une partie avec narrateur"
+  },
+  "narratorModeExplanation": "Une personne mène la partie sans jouer et garde le téléphone : il lui indique chaque étape, retient la carte de chaque joueur et permet de jouer un vrai Cupidon. Ne compte ici que les joueurs, sans le narrateur.",
+  "@narratorModeExplanation": {
+    "description": "Explication du mode narrateur, sous le choix du nombre de joueurs"
+  },
+  "narratorPlayerNamesInstruction": "Entre le prénom de chaque joueur, sans le narrateur, dans l'ordre où ils sont assis autour de la table.",
+  "@narratorPlayerNamesInstruction": {
+    "description": "Consigne de la saisie des prénoms, partie avec narrateur"
+  },
+  "narratorRecordCardsButton": "Noter les cartes",
+  "@narratorRecordCardsButton": {
+    "description": "Bouton de fin de saisie des prénoms, partie avec narrateur : passe à la saisie des cartes"
+  },
+  "narratorCardsTitle": "Cartes des joueurs",
+  "@narratorCardsTitle": {
+    "description": "Titre de l'écran où le narrateur note la carte de chaque joueur, et de son aide-mémoire en partie"
+  },
+  "narratorCardsInstruction": "Distribue les cartes, puis note celle de chaque joueur en touchant son prénom. Sans cartes, le téléphone peut les tirer au sort.",
+  "@narratorCardsInstruction": {
+    "description": "Consigne de l'écran des cartes des joueurs (narrateur)"
+  },
+  "narratorCardsProgress": "{done} / {total} cartes notées",
+  "@narratorCardsProgress": {
+    "description": "Nombre de cartes déjà notées par le narrateur",
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "narratorCardsChoose": "Choisir sa carte",
+  "@narratorCardsChoose": {
+    "description": "Joueur dont la carte n'est pas encore notée"
+  },
+  "narratorCardsDrawButton": "Tirer au sort",
+  "@narratorCardsDrawButton": {
+    "description": "Tire au sort les cartes des joueurs qui n'en ont pas encore"
+  },
+  "narratorCardsClearTooltip": "Effacer toutes les cartes",
+  "@narratorCardsClearTooltip": {
+    "description": "Info-bulle du bouton qui efface les cartes notées"
+  },
+  "narratorCardsTableHint": "Les 2 cartes qui restent iront au centre de la table, pour le Voleur.",
+  "@narratorCardsTableHint": {
+    "description": "Avec le Voleur, avant que toutes les cartes soient notées"
+  },
+  "narratorCardsTableCards": "Au centre de la table : {cards}",
+  "@narratorCardsTableCards": {
+    "description": "Les cartes restées au centre de la table pour le Voleur",
+    "placeholders": {
+      "cards": {
+        "type": "String"
+      }
+    }
+  },
+  "narratorCardsPickerTitle": "Carte de {name}",
+  "@narratorCardsPickerTitle": {
+    "description": "Titre de la liste des cartes à attribuer à un joueur",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "narratorCardsLeft": "{count, plural, =0{Plus aucune} =1{1 restante} other{{count} restantes}}",
+  "@narratorCardsLeft": {
+    "description": "Nombre d'exemplaires d'une carte encore à attribuer",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "narratorCardsRemoveCard": "Retirer sa carte",
+  "@narratorCardsRemoveCard": {
+    "description": "Efface la carte notée pour un joueur"
+  },
+  "narratorStartGameButton": "Commencer la partie",
+  "@narratorStartGameButton": {
+    "description": "Toutes les cartes sont notées : la première nuit commence"
+  },
+  "narratorRevealOnPhoneButton": "Montrer à chacun son rôle sur le téléphone",
+  "@narratorRevealOnPhoneButton": {
+    "description": "Sans vraies cartes : le téléphone passe de main en main pour que chacun découvre son rôle"
+  },
+  "narratorHandBackTitle": "Rends le téléphone au narrateur",
+  "@narratorHandBackTitle": {
+    "description": "Après la découverte des rôles sur le téléphone, partie avec narrateur"
+  },
+  "narratorHandBackBody": "Tout le monde connaît son rôle. Désormais, seul le narrateur regarde l'écran.",
+  "@narratorHandBackBody": {
+    "description": "Après la découverte des rôles sur le téléphone, partie avec narrateur"
+  },
+  "narratorHandBackConfirmButton": "Je suis le narrateur",
+  "@narratorHandBackConfirmButton": {
+    "description": "Le narrateur a repris le téléphone"
+  },
+  "narratorStartNightButton": "Commencer la nuit",
+  "@narratorStartNightButton": {
+    "description": "Le narrateur lance la première nuit"
+  },
+  "narratorPlayersIntro": "Rien que pour le narrateur : la carte de chaque joueur, dans l'ordre de la table, et ce que le village ignore encore.",
+  "@narratorPlayersIntro": {
+    "description": "Introduction de l'aide-mémoire des cartes du narrateur"
+  },
+  "narratorShowTo": "À montrer à : {name}",
+  "@narratorShowTo": {
+    "description": "Bandeau d'un écran de résultat que le narrateur montre à un joueur (nom du rôle ou du joueur).",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Voyante"
+      }
+    }
+  },
+  "narratorNobody": "Personne : ce rôle est mort ou hors jeu.",
+  "@narratorNobody": {
+    "description": "En-tête d'un écran de rôle (partie avec narrateur) quand aucun joueur vivant n'a ce rôle."
+  },
+  "narratorSayLabel": "À dire",
+  "@narratorSayLabel": {
+    "description": "Partie avec narrateur : au-dessus des phrases à dire à voix haute"
+  },
+  "narratorQuote": "« {line} »",
+  "@narratorQuote": {
+    "description": "Une phrase à dire à voix haute, entre guillemets",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      }
+    }
+  },
+  "narratorConcernedPlayers": "{count, plural, =1{Joueur concerné} other{Joueurs concernés}}",
+  "@narratorConcernedPlayers": {
+    "description": "Partie avec narrateur : au-dessus des joueurs qu'il réveille",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "narratorNightIntroInstruction": "Demande à tout le village de fermer les yeux, puis continue.",
+  "@narratorNightIntroInstruction": {
+    "description": "Tombée de la nuit, partie avec narrateur"
+  },
+  "narratorLoversScript": "Je vais toucher l'épaule des deux Amoureux. Ouvrez les yeux, reconnaissez-vous, puis rendormez-vous.",
+  "@narratorLoversScript": {
+    "description": "Phrase du narrateur pour réveiller les Amoureux"
+  },
+  "narratorLoversInstruction": "Touche l'épaule des deux Amoureux ci-dessous. Attends qu'ils se soient reconnus et rendormis.",
+  "@narratorLoversInstruction": {
+    "description": "Consigne au narrateur pour réveiller les Amoureux"
+  },
+  "narratorLoversDoneButton": "Les Amoureux se sont rendormis",
+  "@narratorLoversDoneButton": {
+    "description": "Fin du réveil des Amoureux, partie avec narrateur"
+  },
+  "narratorFakeTurnInstruction": "Appelle-le quand même, pour que personne ne devine qu'il n'a plus rien à faire. Laisse passer quelques secondes avant de le rendormir.",
+  "@narratorFakeTurnInstruction": {
+    "description": "Faux tour d'un rôle sans pouvoir, partie avec narrateur"
+  },
+  "narratorBadgeDead": "Mort",
+  "@narratorBadgeDead": {
+    "description": "Aide-mémoire du narrateur : joueur mort"
+  },
+  "narratorBadgeMayor": "Maire",
+  "@narratorBadgeMayor": {
+    "description": "Aide-mémoire du narrateur : maire"
+  },
+  "narratorBadgeLover": "Amoureux de {name}",
+  "@narratorBadgeLover": {
+    "description": "Aide-mémoire du narrateur : l'autre Amoureux",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "narratorBadgeInfected": "Infecté",
+  "@narratorBadgeInfected": {
+    "description": "Aide-mémoire du narrateur : infecté par l'Infect Père des Loups"
+  },
+  "narratorBadgeWildChildModel": "Modèle de {name}",
+  "@narratorBadgeWildChildModel": {
+    "description": "Aide-mémoire du narrateur : modèle choisi par l'Enfant Sauvage {name}",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "narratorBadgeProtected": "Dernier protégé du Salvateur",
+  "@narratorBadgeProtected": {
+    "description": "Aide-mémoire du narrateur : le Salvateur ne peut pas le protéger deux nuits de suite"
+  },
+  "narratorBadgeCursed": "Maudit par le Corbeau",
+  "@narratorBadgeCursed": {
+    "description": "Aide-mémoire du narrateur : deux voix contre lui au prochain vote"
+  },
+  "narratorBadgeNoVote": "Ne vote plus",
+  "@narratorBadgeNoVote": {
+    "description": "Aide-mémoire du narrateur : a perdu son droit de vote (Idiot du Village)"
+  },
+  "narratorFormerRole": "ex-{role}",
+  "@narratorFormerRole": {
+    "description": "Aide-mémoire du narrateur : rôle avant une mutation",
+    "placeholders": {
+      "role": {
+        "type": "String"
+      }
+    }
+  },
+  "narratorCardLabel": "carte : {role}",
+  "@narratorCardLabel": {
+    "description": "Aide-mémoire du narrateur : carte reçue, quand elle diffère du rôle actuel",
+    "placeholders": {
+      "role": {
+        "type": "String"
       }
     }
   }

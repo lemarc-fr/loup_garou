@@ -7,6 +7,7 @@ import 'package:thiercelieux/models/game_state.dart';
 import 'package:thiercelieux/models/player.dart';
 import 'package:thiercelieux/models/role.dart';
 import 'package:thiercelieux/providers/game_provider.dart';
+import 'package:thiercelieux/widgets/narrator_support.dart';
 import 'package:thiercelieux/widgets/player_grid_selector.dart';
 
 import 'app_harness.dart';
@@ -83,12 +84,36 @@ class UiGameDriver {
       what: 'joueur ${s.byId(id).name}');
 
   /// Écran « passe le téléphone à... » : vérifie le destinataire et
-  /// confirme.
+  /// confirme. Avec un narrateur, le téléphone ne passe pas : l'écran du
+  /// rôle s'ouvre directement, sur le rôle appelé et ses joueurs.
   Future<void> passTo(String name) async {
-    expect(find.text(name), findsWidgets,
-        reason: 'Le téléphone devrait passer à $name');
-    await tapButton(loc.passDeviceConfirmButton);
+    if (gp.narratorInGame) {
+      expectNarratorHeader();
+    } else {
+      expect(find.text(name), findsWidgets,
+          reason: 'Le téléphone devrait passer à $name');
+      await tapButton(loc.passDeviceConfirmButton);
+    }
     await onScreen?.call('${s.phase.name}.open');
+  }
+
+  /// Partie avec narrateur : un écran de rôle s'ouvre sur le rôle appelé
+  /// et les joueurs qui l'ont (rien à vérifier pour une étape publique ou
+  /// un écran à montrer).
+  void expectNarratorHeader() {
+    if (narratorRoleFor(s.phase) == null) return;
+    final header = find.byType(NarratorRoleHeader);
+    expect(header, findsOneWidget, reason: 'En-tête du narrateur ($_where)');
+    for (final p in narratorPlayersFor(s, s.phase)) {
+      expect(find.descendant(of: header, matching: find.text(p.name)),
+          findsOneWidget,
+          reason: '${p.name} attendu dans l\'en-tête ($_where)');
+    }
+  }
+
+  /// Écran de résultat : avec un narrateur, il le montre à [to].
+  void expectShownTo(String to) {
+    if (gp.narratorInGame) expectShown(loc.narratorShowTo(to));
   }
 
   void expectShown(String text) =>
@@ -101,13 +126,22 @@ class UiGameDriver {
   /// Depuis l'accueil : nombre de joueurs, répartition des rôles, prénoms,
   /// puis découverte des rôles par chacun. [rig] peut imposer les cartes
   /// juste après la distribution (même composition que [roleCounts]).
+  ///
+  /// [narrator] : partie avec narrateur. Il note les [cards] une à une
+  /// (tirées au sort par le téléphone si null) ; avec [revealOnPhone],
+  /// chacun découvre ensuite son rôle sur le téléphone avant de le rendre
+  /// au narrateur.
   Future<void> createGame({
     required List<String> names,
     required Map<RoleId, int> roleCounts,
     bool randomLovers = false,
     void Function(GameState s)? rig,
+    bool narrator = false,
+    List<RoleId>? cards,
+    bool revealOnPhone = false,
   }) async {
-    await tapOnHome(tester, loc.newGameButton);
+    await tapOnHome(
+        tester, narrator ? loc.narratorGameButton : loc.newGameButton);
     await tester.pumpAndSettle();
     await onScreen?.call('setupPlayerCount');
 
@@ -173,9 +207,24 @@ class UiGameDriver {
     }
     await tester.pumpAndSettle();
     await onScreen?.call('setupNames');
-    await tapButton(loc.dealRolesButton);
-    expect(s.players.map((p) => p.name), names);
-    rig?.call(s);
+    if (narrator) {
+      await tapButton(loc.narratorRecordCardsButton);
+      await _recordCards(cards);
+      await tapButton(revealOnPhone
+          ? loc.narratorRevealOnPhoneButton
+          : loc.narratorStartGameButton);
+      expect(s.narratorMode, isTrue);
+      expect(s.players.map((p) => p.name), names);
+      if (cards != null) expect(s.players.map((p) => p.role), cards);
+      if (!revealOnPhone) {
+        expect(s.phase, GamePhase.nightIntro);
+        return;
+      }
+    } else {
+      await tapButton(loc.dealRolesButton);
+      expect(s.players.map((p) => p.name), names);
+      rig?.call(s);
+    }
 
     // Chacun découvre son rôle (et son Amoureux en mode tiré au sort).
     for (final player in [...s.players]) {
@@ -187,7 +236,39 @@ class UiGameDriver {
       if (lover != null) expectShown(loc.loverBondMessage(lover.name));
       await tapButton(loc.roleRevealHideButton);
     }
+    if (narrator) {
+      // Le dernier joueur rend le téléphone au narrateur, qui vérifie les
+      // cartes avant la première nuit.
+      expect(gp.setupStep, SetupStep.narratorHandBack);
+      await tapButton(loc.narratorHandBackConfirmButton);
+      expectShown(s.players.first.name);
+      await tapButton(loc.narratorStartNightButton);
+    }
     expect(s.phase, GamePhase.nightIntro);
+  }
+
+  /// Partie avec narrateur : il note chaque carte en touchant le joueur
+  /// puis le rôle, ou les fait tirer au sort.
+  Future<void> _recordCards(List<RoleId>? cards) async {
+    expect(gp.setupStep, SetupStep.cards);
+    await onScreen?.call('narratorCards');
+    if (cards == null) {
+      await tapButton(loc.narratorCardsDrawButton);
+    } else {
+      for (var i = 0; i < cards.length; i++) {
+        await tap(find.byKey(ValueKey('narratorCard-$i')),
+            what: 'joueur n°${i + 1}');
+        final sheet = find.byType(DraggableScrollableSheet);
+        final option = find.descendant(
+            of: sheet, matching: find.text(loc.roleName(cards[i])));
+        await tester.scrollUntilVisible(option, 80,
+            scrollable:
+                find.descendant(of: sheet, matching: find.byType(Scrollable)));
+        await tap(option, what: loc.roleName(cards[i]));
+        expect(gp.draftCards[i], cards[i]);
+      }
+    }
+    expect(gp.draftCardsComplete, isTrue);
   }
 
   // -------------------------------------------------------------------------
@@ -212,12 +293,18 @@ class UiGameDriver {
     await onScreen?.call(phase.name);
 
     // Faux tour : le téléphone passe comme d'habitude, puis l'écran se
-    // valide tout seul au bout de quelques secondes (tap compris).
+    // valide tout seul au bout de quelques secondes (tap compris). Avec un
+    // narrateur, il appelle le rôle et continue quand il veut.
     if (s.isFakeTurn(phase)) {
-      final roleName = expectedFakeTurnPassTo(loc, phase);
-      expect(find.text(roleName), findsWidgets,
-          reason: 'Le téléphone devrait passer à $roleName');
-      await tapButton(loc.passDeviceConfirmButton);
+      if (gp.narratorInGame) {
+        expectNarratorHeader();
+        await tapButton(loc.continueButtonLabel);
+      } else {
+        final roleName = expectedFakeTurnPassTo(loc, phase);
+        expect(find.text(roleName), findsWidgets,
+            reason: 'Le téléphone devrait passer à $roleName');
+        await tapButton(loc.passDeviceConfirmButton);
+      }
       await onScreen?.call('${phase.name}.fake');
       expect(s.phase, isNot(phase), reason: 'Faux tour bloqué sur $phase');
       return;
@@ -227,6 +314,8 @@ class UiGameDriver {
       case GamePhase.nightIntro:
         await tapButton(loc.nightIntroEveryoneAsleepButton);
       case GamePhase.nightGoBackToSleep:
+        expect(gp.narratorInGame, isFalse,
+            reason: 'Avec narrateur, pas d\'écran « rendors-toi »');
         await tapButton(loc.continueButtonLabel);
       case GamePhase.nightVoleur:
         await passTo(loc.roleName(RoleId.voleur));
@@ -243,6 +332,12 @@ class UiGameDriver {
         await tapPlayer(a);
         await tapPlayer(b);
         await tapButton(loc.cupidonConfirmButton);
+      case GamePhase.nightLoversReveal when gp.narratorInGame:
+        // Le narrateur touche l'épaule des deux Amoureux.
+        for (final id in s.loversIds) {
+          expectShown(s.byId(id).name);
+        }
+        await tapButton(loc.narratorLoversDoneButton);
       case GamePhase.nightLoversReveal:
         // Le téléphone passe chez tout le monde ; seuls les Amoureux ont un
         // message.
@@ -261,12 +356,17 @@ class UiGameDriver {
         await tapPlayer(d.enfantSauvageModel(s));
       case GamePhase.nightEnfantSauvageCheck:
         await passTo(loc.enfantSauvagePassTo);
+        expectShownTo(loc.roleName(RoleId.enfantSauvage));
         await tapButton(loc.goBackToSleepButton);
       case GamePhase.nightEnfantSauvageMutation:
-        await passTo(s.byId(s.enfantSauvageNightMutationId!).name);
+        final mutated = s.byId(s.enfantSauvageNightMutationId!).name;
+        await passTo(mutated);
+        expectShownTo(mutated);
         await tapButton(loc.goBackToSleepButton);
       case GamePhase.nightInfectedReveal:
-        await passTo(s.byId(s.infectedRevealPendingId!).name);
+        final infected = s.byId(s.infectedRevealPendingId!).name;
+        await passTo(infected);
+        expectShownTo(infected);
         expectShown(loc.infectedRevealInstruction);
         await tapButton(loc.goBackToSleepButton);
       case GamePhase.nightSalvateur:
@@ -276,6 +376,7 @@ class UiGameDriver {
         await passTo(loc.roleName(RoleId.voyante));
         final target = s.byId(d.voyante(s));
         await tapPlayer(target.id);
+        expectShownTo(loc.roleName(RoleId.voyante));
         expectShown(loc.roleName(target.role));
         await tapButton(loc.voyanteDoneButton);
       case GamePhase.nightLoups:
@@ -300,6 +401,7 @@ class UiGameDriver {
         await passTo(loc.roleName(RoleId.renard));
         final center = d.renardCenter(s);
         await tapPlayer(center);
+        expectShownTo(loc.roleName(RoleId.renard));
         expectShown(s.renardTrioHasWolf(s.renardTrioAround(center))
             ? loc.renardResultWolfFound
             : loc.renardResultNoWolf);
@@ -357,9 +459,12 @@ class UiGameDriver {
       case GamePhase.enfantsauvageReveal:
         await tapButton(loc.upcomingStepButton(gp.upcomingStep()));
       case GamePhase.villagePowerLoss:
+        // Même rituel pour tous : le téléphone passe chez chacun, ou le
+        // narrateur le montre à chacun.
         final lost = {for (final e in s.powerLossThisWave) e.playerId: e.previousRole};
         for (final player in [...s.alivePlayers]) {
           await passTo(player.name);
+          expectShownTo(player.name);
           final role = lost[player.id];
           expectShown(role != null
               ? loc.powerLossReallyLostNotice
@@ -400,10 +505,16 @@ class UiGameDriver {
       ? tapButton(loc.skipPowerThisNightButton)
       : tapPlayer(id);
 
-  Future<void> _chooseVoteMode(VoteMode mode) => tapText(
-      mode == VoteMode.collective
-          ? loc.voteModeCollectiveButton
-          : loc.voteModeSecretButton);
+  Future<void> _chooseVoteMode(VoteMode mode) async {
+    if (gp.narratorInGame) {
+      // Le narrateur garde le téléphone : vote à main levée seulement.
+      expect(find.text(loc.voteModeSecretButton), findsNothing);
+      mode = VoteMode.collective;
+    }
+    await tapText(mode == VoteMode.collective
+        ? loc.voteModeCollectiveButton
+        : loc.voteModeSecretButton);
+  }
 
   /// Même déroulé que EngineRunner._vote, mais en passant le téléphone.
   Future<void> _vote({required bool mayorElection}) async {

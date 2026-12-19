@@ -1,10 +1,13 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
+import '../../../providers/game_provider.dart';
 import '../../../theme/app_theme.dart';
 import '../../../widgets/fill_or_scroll.dart';
 import '../../../widgets/fit_words_text.dart';
+import '../../../widgets/narrator_support.dart';
 
 /// Fond des cartes posées sur un écran de rôle. Suit le thème courant :
 /// ces écrans s'affichent la nuit (thème sombre) mais aussi le jour pour
@@ -26,17 +29,52 @@ class RoleScreenFrame extends StatelessWidget {
   /// `Spacer` (voir FillOrScroll).
   final bool scrollable;
 
+  /// Écran de résultat (rôle vu par la Voyante, flair du Renard...) : dans
+  /// une partie avec narrateur, il le montre à [showTo] (un rôle ou un
+  /// joueur), sans rien d'autre à l'écran que le résultat. Sinon, l'écran
+  /// s'ouvre sur le rôle appelé et ses joueurs (voir NarratorRoleHeader).
+  /// Sans effet hors d'une partie avec narrateur.
+  final String? showTo;
+
   const RoleScreenFrame({
     super.key,
     required this.title,
     required this.accent,
     required this.child,
     this.scrollable = false,
+    this.showTo,
   });
+
+  Widget _body(EdgeInsets padding) => scrollable
+      ? LayoutBuilder(
+          builder: (context, constraints) => SingleChildScrollView(
+            padding: padding,
+            child: ConstrainedBox(
+              constraints: BoxConstraints(
+                  minHeight:
+                      math.max(0, constraints.maxHeight - padding.vertical)),
+              child: child,
+            ),
+          ),
+        )
+      : Padding(padding: padding, child: child);
+
+  /// En-tête d'une partie avec narrateur, ou null.
+  Widget? _narratorHeader(BuildContext context) {
+    if (!isNarratorGame(context)) return null;
+    if (showTo != null) return NarratorShowBanner(to: showTo!, accent: accent);
+    final phase = context.read<GameProvider>().state!.phase;
+    final role = narratorRoleFor(phase);
+    return role == null
+        ? null
+        : NarratorRoleHeader(role: role, accent: accent);
+  }
 
   @override
   Widget build(BuildContext context) {
     final background = Theme.of(context).scaffoldBackgroundColor;
+    final header = _narratorHeader(context);
+    final gutter = screenGutter(context, regular: 20, compact: 12);
     return Scaffold(
       appBar: AppBar(automaticallyImplyLeading: false, title: FitWordsText(title, maxLines: 1, minScale: 0.5), centerTitle: true),
       body: Container(
@@ -53,26 +91,20 @@ class RoleScreenFrame extends StatelessWidget {
           ),
         ),
         child: SafeArea(
-          child: scrollable
-              ? LayoutBuilder(
-                  builder: (context, constraints) {
-                    final padding = EdgeInsets.all(
-                        screenGutter(context, regular: 20, compact: 12));
-                    return SingleChildScrollView(
-                      padding: padding,
-                      child: ConstrainedBox(
-                        constraints: BoxConstraints(
-                            minHeight: math.max(
-                                0, constraints.maxHeight - padding.vertical)),
-                        child: child,
-                      ),
-                    );
-                  },
-                )
-              : Padding(
-                  padding: EdgeInsets.all(
-                      screenGutter(context, regular: 20, compact: 12)),
-                  child: child,
+          child: header == null
+              ? _body(EdgeInsets.all(gutter))
+              // L'en-tête reste en haut ; le contenu dessous garde ses
+              // marges et sa façon de défiler.
+              : Column(
+                  children: [
+                    Padding(
+                      padding: EdgeInsets.fromLTRB(gutter, gutter, gutter, 0),
+                      child: header,
+                    ),
+                    Expanded(
+                        child: _body(
+                            EdgeInsets.fromLTRB(gutter, 12, gutter, gutter))),
+                  ],
                 ),
         ),
       ),

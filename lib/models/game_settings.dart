@@ -21,10 +21,11 @@ enum SettingId {
   ancienPowerLossByAnyVillager,
   fakeTurnsForPowerlessRoles,
   revealDeathCause,
+  narratorShowScript,
 }
 
 /// Rubrique de l'écran de réglages où l'option est rangée.
-enum SettingCategory { night, wolves, witch, hunter, vote, otherRoles }
+enum SettingCategory { night, wolves, witch, hunter, vote, otherRoles, narrator }
 
 /// Décrit une option pour l'affichage dans l'écran de réglages. Les textes
 /// (libellé, description) sont traduits : voir l10n/setting_localizations.dart.
@@ -155,6 +156,14 @@ const List<GameSettingDefinition> kGameSettingDefinitions = [
     defaultValue: true,
     liveInGame: true,
   ),
+  // Partie avec narrateur : il sait ce qu'il fait. Les phrases à dire
+  // (« La Voyante se réveille. »...) ne s'affichent que sur demande.
+  GameSettingDefinition(
+    id: SettingId.narratorShowScript,
+    category: SettingCategory.narrator,
+    defaultValue: false,
+    liveInGame: true,
+  ),
 ];
 
 /// Valeurs courantes des options, avec repli sur la valeur par défaut du
@@ -201,6 +210,7 @@ class GameSettings {
   bool get ancienPowerLossByAnyVillager => get(SettingId.ancienPowerLossByAnyVillager);
   bool get fakeTurnsForPowerlessRoles => get(SettingId.fakeTurnsForPowerlessRoles);
   bool get revealDeathCause => get(SettingId.revealDeathCause);
+  bool get narratorShowScript => get(SettingId.narratorShowScript);
 
   Map<String, dynamic> toJson() => {
     for (final e in _values.entries) e.key.name: e.value,

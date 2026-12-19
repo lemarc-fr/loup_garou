@@ -36,6 +36,7 @@ extension SettingLocalizations on AppLocalizations {
         SettingId.fakeTurnsForPowerlessRoles =>
           settingFakeTurnsForPowerlessRolesLabel,
         SettingId.revealDeathCause => settingRevealDeathCauseLabel,
+        SettingId.narratorShowScript => settingNarratorShowScriptLabel,
       };
 
   String settingDescription(SettingId id) => switch (id) {
@@ -70,6 +71,7 @@ extension SettingLocalizations on AppLocalizations {
         SettingId.fakeTurnsForPowerlessRoles =>
           settingFakeTurnsForPowerlessRolesDescription,
         SettingId.revealDeathCause => settingRevealDeathCauseDescription,
+        SettingId.narratorShowScript => settingNarratorShowScriptDescription,
       };
 
   String settingCategoryLabel(SettingCategory category) => switch (category) {
@@ -79,5 +81,6 @@ extension SettingLocalizations on AppLocalizations {
         SettingCategory.hunter => settingCategoryHunter,
         SettingCategory.vote => settingCategoryVote,
         SettingCategory.otherRoles => settingCategoryOtherRoles,
+        SettingCategory.narrator => settingCategoryNarrator,
       };
 }

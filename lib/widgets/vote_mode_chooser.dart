@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:thiercelieux/l10n/app_localizations.dart';
 import '../models/game_state.dart' show VoteMode;
+import 'narrator_support.dart';
 
 /// Choix du mode de vote, affiché juste avant un vote (élection du maire,
 /// vote du village) : à main levée (tout le monde vote en même temps, le
@@ -26,6 +27,10 @@ class VoteModeChooser extends StatelessWidget {
           ?.resolve(const {}),
     );
 
+    // Partie avec narrateur : il garde le téléphone, la table vote à main
+    // levée et il saisit le résultat.
+    final narrator = isNarratorGame(context);
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -34,13 +39,15 @@ class VoteModeChooser extends StatelessWidget {
           icon: const Icon(Icons.front_hand_outlined),
           label: Text(loc.voteModeCollectiveButton),
         ),
-        const SizedBox(height: 12),
-        OutlinedButton.icon(
-          style: secretStyle,
-          onPressed: () => onChosen(VoteMode.secret),
-          icon: const Icon(Icons.lock_outline),
-          label: Text(loc.voteModeSecretButton),
-        ),
+        if (!narrator) ...[
+          const SizedBox(height: 12),
+          OutlinedButton.icon(
+            style: secretStyle,
+            onPressed: () => onChosen(VoteMode.secret),
+            icon: const Icon(Icons.lock_outline),
+            label: Text(loc.voteModeSecretButton),
+          ),
+        ],
       ],
     );
   }

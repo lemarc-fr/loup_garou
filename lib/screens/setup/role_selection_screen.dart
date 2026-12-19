@@ -52,9 +52,11 @@ class RoleSelectionScreen extends StatelessWidget {
     final config = gp.draftConfig!;
     final loc = AppLocalizations.of(context)!;
     // Mode "Amoureux tirés au sort" : Cupidon n'est pas proposé, une case
-    // à cocher le remplace en tête de liste.
+    // à cocher le remplace en tête de liste. Jamais avec un narrateur : il
+    // fait jouer un vrai Cupidon.
     final randomLoversMode =
-        context.watch<SettingsProvider>().randomLoversInsteadOfCupidon;
+        context.watch<SettingsProvider>().randomLoversInsteadOfCupidon &&
+            !gp.draftNarratorMode;
 
     final othersSum = config.roleCounts.entries
         .where((e) => e.key != RoleId.simpleVillageois)

@@ -205,6 +205,7 @@ class _RuleCategoryCard extends StatelessWidget {
         SettingCategory.hunter => Icons.gps_fixed,
         SettingCategory.vote => Icons.how_to_vote,
         SettingCategory.otherRoles => Icons.groups,
+        SettingCategory.narrator => Icons.record_voice_over,
       };
 
   Future<void> _onChanged(

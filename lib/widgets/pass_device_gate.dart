@@ -3,10 +3,14 @@ import 'package:thiercelieux/l10n/app_localizations.dart';
 import '../theme/app_theme.dart';
 import 'fill_or_scroll.dart';
 import 'fit_words_text.dart';
+import 'narrator_support.dart';
 
 /// Écran tampon affiché entre deux actions de joueurs différents :
 /// évite que la personne qui tient le téléphone voie l'écran suivant
 /// avant que le bon joueur ne l'ait officiellement récupéré.
+///
+/// Dans une partie avec narrateur, le téléphone ne passe pas : on va droit
+/// à l'écran du rôle (voir GameState.narratorMode et RoleScreenFrame).
 class PassDeviceGate extends StatefulWidget {
   final String toName;
   final String? subtitle;
@@ -41,7 +45,9 @@ class _PassDeviceGateState extends State<PassDeviceGate> {
 
   @override
   Widget build(BuildContext context) {
-    if (_confirmed) return widget.contentBuilder(context);
+    if (_confirmed || isNarratorGame(context)) {
+      return widget.contentBuilder(context);
+    }
 
     final theme = Theme.of(context);
     final loc = AppLocalizations.of(context)!;

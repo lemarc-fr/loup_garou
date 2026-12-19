@@ -36,11 +36,14 @@ class _EnfantSauvageMutationContent extends StatelessWidget {
     final gp = context.read<GameProvider>();
     final theme = Theme.of(context);
     final loc = AppLocalizations.of(context)!;
+    final player = gp.state!.tryById(gp.state!.enfantSauvageNightMutationId);
 
     return RoleScreenFrame(
       title: loc.enfantSauvageMutationTitle,
       accent: AppColors.blood,
       scrollable: true,
+      // Avec narrateur : il montre sa mutation à l'Enfant Sauvage.
+      showTo: player?.name ?? loc.roleName(RoleId.enfantSauvage),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [

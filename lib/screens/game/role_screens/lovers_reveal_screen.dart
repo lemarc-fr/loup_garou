@@ -5,6 +5,7 @@ import '../../../models/player.dart';
 import '../../../models/role.dart';
 import '../../../providers/game_provider.dart';
 import '../../../theme/app_theme.dart';
+import '../../../widgets/narrator_support.dart';
 import '../../../widgets/pass_device_gate.dart';
 import 'role_screen_chrome.dart';
 import '../../../widgets/fit_words_text.dart';
@@ -31,6 +32,10 @@ class _LoversRevealScreenState extends State<LoversRevealScreen> {
 
   @override
   Widget build(BuildContext context) {
+    // Avec un narrateur, le téléphone ne fait pas le tour de la table : il
+    // touche l'épaule des deux Amoureux.
+    if (isNarratorGame(context)) return const _NarratorLoversScreen();
+
     final gp = context.read<GameProvider>();
     final state = gp.state!;
     final players = state.alivePlayers;
@@ -61,6 +66,55 @@ class _LoversRevealScreenState extends State<LoversRevealScreen> {
             setState(() => _index++);
           }
         },
+      ),
+    );
+  }
+}
+
+/// Partie avec narrateur : il réveille lui-même les deux Amoureux, d'une
+/// tape sur l'épaule, pour qu'ils se reconnaissent.
+class _NarratorLoversScreen extends StatelessWidget {
+  const _NarratorLoversScreen();
+
+  @override
+  Widget build(BuildContext context) {
+    final gp = context.read<GameProvider>();
+    final state = gp.state!;
+    final loc = AppLocalizations.of(context)!;
+    final accent = RoleId.cupidon.info.accent;
+
+    return RoleScreenFrame(
+      title: loc.loversRevealTitle,
+      accent: accent,
+      child: Column(
+        children: [
+          Expanded(
+            child: FillOrScroll(
+              padding: const EdgeInsets.symmetric(vertical: 12),
+              children: [
+                Icon(Icons.favorite,
+                    size: 64, color: context.readableIcon(accent)),
+                const SizedBox(height: 16),
+                NarratorScriptCard(
+                    lines: narratorLines(context), accent: accent),
+                const SizedBox(height: 16),
+                RoleInstructionCard(
+                    text: loc.narratorLoversInstruction, accent: accent),
+                const SizedBox(height: 16),
+                NarratorPlayerChips(
+                    players: narratorPlayersFor(state, state.phase)),
+              ],
+            ),
+          ),
+          const SizedBox(height: 12),
+          SizedBox(
+            width: double.infinity,
+            child: ElevatedButton(
+              onPressed: gp.confirmLoversReveal,
+              child: Text(loc.narratorLoversDoneButton),
+            ),
+          ),
+        ],
       ),
     );
   }

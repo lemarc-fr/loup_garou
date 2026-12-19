@@ -7,7 +7,11 @@ import '../models/role.dart';
 import '../services/game_engine.dart';
 
 /// Étape de l'assistant de création de partie, avant qu'un [GameState] existe.
-enum SetupStep { playerCount, roles, names, reveal, done }
+///
+/// Partie avec narrateur : [cards] (le narrateur note la carte de chaque
+/// joueur) suit [names] ; si les joueurs découvrent leur rôle sur le
+/// téléphone ([reveal]), [narratorHandBack] le rend ensuite au narrateur.
+enum SetupStep { playerCount, roles, names, cards, reveal, narratorHandBack, done }
 
 class GameProvider extends ChangeNotifier {
   final GameEngine engine;
@@ -22,6 +26,13 @@ class GameProvider extends ChangeNotifier {
   List<String> draftNames = [];
   int revealIndex = 0; // index du joueur en cours de découverte de rôle
   bool revealCardVisible = false;
+
+  /// Partie menée par un narrateur humain (voir GameState.narratorMode).
+  bool draftNarratorMode = false;
+
+  /// Partie avec narrateur : la carte notée pour chaque joueur (même ordre
+  /// que [draftNames]), null tant qu'elle n'est pas notée.
+  List<RoleId?> draftCards = [];
 
   // --- Partie en cours ---
   GameState? state;
@@ -93,7 +104,8 @@ class GameProvider extends ChangeNotifier {
   void applyLoversMode({required bool randomLoversInsteadOfCupidon}) {
     final config = draftConfig;
     if (config == null) return;
-    if (randomLoversInsteadOfCupidon) {
+    // Avec un narrateur, un vrai Cupidon désigne les Amoureux.
+    if (randomLoversInsteadOfCupidon && !draftNarratorMode) {
       if ((config.roleCounts[RoleId.cupidon] ?? 0) > 0) {
         config.roleCounts[RoleId.cupidon] = 0;
         recomputeVillagers();
@@ -122,18 +134,22 @@ class GameProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Retour à l'étape précédente de l'assistant de création : prénoms →
-  /// sélection des rôles → nombre de joueurs. Renvoie false s'il n'y a pas
-  /// d'étape précédente (on quitte alors l'assistant vers l'accueil).
+  /// Retour à l'étape précédente de l'assistant de création : cartes
+  /// (partie avec narrateur) → prénoms → sélection des rôles → nombre de
+  /// joueurs. Renvoie false s'il n'y a pas d'étape précédente (on quitte
+  /// alors l'assistant vers l'accueil).
   bool backInSetup() {
     if (state != null) return false;
     switch (setupStep) {
+      case SetupStep.cards:
+        setupStep = SetupStep.names;
       case SetupStep.names:
         setupStep = SetupStep.roles;
       case SetupStep.roles:
         setupStep = SetupStep.playerCount;
       case SetupStep.playerCount:
       case SetupStep.reveal:
+      case SetupStep.narratorHandBack:
       case SetupStep.done:
         return false;
     }
@@ -145,7 +161,9 @@ class GameProvider extends ChangeNotifier {
   /// revenir (voir [backInSetup]).
   bool get canGoBackInSetup =>
       state == null &&
-      (setupStep == SetupStep.roles || setupStep == SetupStep.names);
+      (setupStep == SetupStep.roles ||
+          setupStep == SetupStep.names ||
+          setupStep == SetupStep.cards);
 
   // ---------------------------------------------------------------------
   // Setup : prénoms
@@ -163,7 +181,23 @@ class GameProvider extends ChangeNotifier {
           draftNames.map((n) => n.trim().toLowerCase()).toSet().length ==
               draftNames.length;
 
+  /// Distribue les rôles au hasard, puis chacun découvre le sien. Avec un
+  /// narrateur, passe plutôt à l'étape où il note la carte de chaque
+  /// joueur (voir [confirmNarratorCards]).
   void confirmNamesAndDeal(GameSettings settings) {
+    if (draftNarratorMode) {
+      // Cartes déjà notées gardées après un retour arrière vers les
+      // prénoms, tant que la composition n'a pas changé.
+      final previous = draftCards;
+      draftCards = List.generate(draftNames.length,
+          (i) => i < previous.length ? previous[i] : null);
+      if (!_draftCardsFitConfig) {
+        draftCards = List.filled(draftNames.length, null);
+      }
+      setupStep = SetupStep.cards;
+      notifyListeners();
+      return;
+    }
     state = engine.initGame(
       draftConfig!,
       draftNames.map((n) => n.trim()).toList(),
@@ -174,6 +208,95 @@ class GameProvider extends ChangeNotifier {
     revealCardVisible = false;
     notifyListeners();
   }
+
+  // ---------------------------------------------------------------------
+  // Setup : cartes notées par le narrateur
+  // ---------------------------------------------------------------------
+
+  /// Cartes de la composition qui ne sont encore attribuées à personne.
+  /// Avec le Voleur, les deux qui restent à la fin vont au centre de la
+  /// table.
+  Map<RoleId, int> get draftCardsLeft {
+    final left = <RoleId, int>{
+      for (final e in draftConfig!.roleCounts.entries)
+        if (e.value > 0) e.key: e.value,
+    };
+    for (final card in draftCards.whereType<RoleId>()) {
+      left[card] = (left[card] ?? 0) - 1;
+    }
+    return left;
+  }
+
+  bool get _draftCardsFitConfig =>
+      draftCardsLeft.values.every((count) => count >= 0);
+
+  /// Vrai quand chaque joueur a une carte, prise dans la composition.
+  bool get draftCardsComplete =>
+      draftCards.isNotEmpty &&
+      draftCards.every((c) => c != null) &&
+      _draftCardsFitConfig;
+
+  /// Note la carte du joueur [index] (null : l'efface).
+  void setDraftCard(int index, RoleId? card) {
+    if (index < 0 || index >= draftCards.length) return;
+    draftCards[index] = card;
+    notifyListeners();
+  }
+
+  void clearDraftCards() {
+    draftCards = List.filled(draftCards.length, null);
+    notifyListeners();
+  }
+
+  /// Tire au sort les cartes des joueurs qui n'en ont pas encore, parmi
+  /// celles qui restent (sans vraies cartes, ou pour finir la saisie).
+  void drawMissingDraftCards() {
+    final pool = <RoleId>[
+      for (final e in draftCardsLeft.entries)
+        for (var i = 0; i < e.value; i++) e.key,
+    ]..shuffle(engine.random);
+    for (var i = 0; i < draftCards.length && pool.isNotEmpty; i++) {
+      draftCards[i] ??= pool.removeLast();
+    }
+    notifyListeners();
+  }
+
+  /// Crée la partie avec les cartes notées. [revealOnPhone] : chaque
+  /// joueur découvre d'abord son rôle sur le téléphone (cartes tirées au
+  /// sort par le téléphone), puis le rend au narrateur.
+  void confirmNarratorCards(GameSettings settings,
+      {required bool revealOnPhone}) {
+    if (!draftCardsComplete) return;
+    state = engine.initGame(
+      draftConfig!,
+      draftNames.map((n) => n.trim()).toList(),
+      settings,
+      cards: draftCards.cast<RoleId>(),
+      narratorMode: true,
+    );
+    revealIndex = 0;
+    revealCardVisible = false;
+    if (revealOnPhone) {
+      setupStep = SetupStep.reveal;
+    } else {
+      setupStep = SetupStep.done;
+      engine.startFirstNight(state!);
+    }
+    notifyListeners();
+  }
+
+  /// Le narrateur a repris le téléphone : la première nuit commence.
+  void startNarratedGame() {
+    if (state == null || setupStep != SetupStep.narratorHandBack) return;
+    setupStep = SetupStep.done;
+    engine.startFirstNight(state!);
+    notifyListeners();
+  }
+
+  /// Vrai pendant une partie avec narrateur : c'est lui qui tient le
+  /// téléphone, rien n'a besoin d'être caché à l'écran.
+  bool get narratorInGame =>
+      (state?.narratorMode ?? false) && setupStep == SetupStep.done;
 
   // ---------------------------------------------------------------------
   // Setup : révélation des rôles (un joueur à la fois, écran passé de main en main)
@@ -188,6 +311,8 @@ class GameProvider extends ChangeNotifier {
     revealCardVisible = false;
     if (revealIndex < state!.players.length - 1) {
       revealIndex++;
+    } else if (state!.narratorMode) {
+      setupStep = SetupStep.narratorHandBack;
     } else {
       setupStep = SetupStep.done;
       engine.startFirstNight(state!);
@@ -218,11 +343,14 @@ class GameProvider extends ChangeNotifier {
   /// étape (nombre de joueurs), même si une création précédente avait été
   /// interrompue en cours de route (ex. à la sélection des rôles). Le
   /// dernier nombre de joueurs choisi reste proposé par défaut.
-  void startNewSetup() {
+  /// [narrator] : partie menée par un narrateur humain.
+  void startNewSetup({bool narrator = false}) {
     state = null;
     setupStep = SetupStep.playerCount;
     draftConfig = null;
     draftNames = [];
+    draftNarratorMode = narrator;
+    draftCards = [];
     revealIndex = 0;
     revealCardVisible = false;
     renardDraftSelection.clear();

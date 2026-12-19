@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:thiercelieux/l10n/app_localizations.dart';
+import 'package:thiercelieux/l10n/role_localizations.dart';
 import 'package:provider/provider.dart';
 import '../../../models/role.dart';
 import '../../../providers/game_provider.dart';
@@ -35,6 +36,8 @@ class _EnfantSauvageCheckContent extends StatelessWidget {
       title: loc.enfantSauvageTitle,
       accent: info.accent,
       scrollable: true,
+      // Avec narrateur : il montre à l'Enfant Sauvage que son modèle vit.
+      showTo: loc.roleName(RoleId.enfantSauvage),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [

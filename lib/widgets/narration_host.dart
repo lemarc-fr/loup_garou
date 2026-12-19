@@ -120,7 +120,14 @@ class _NarrationHostState extends State<NarrationHost>
     // Mis à jour avant que l'écran de la nouvelle phase ne soit construit :
     // il peut s'y fier dès son initialisation.
     _currentStep.value = actions;
-    _sound.play(actions);
+    // Partie avec narrateur : c'est lui qui parle (ses écrans affichent les
+    // phrases, voir narratorLines) ; musique et bruitages restent.
+    _sound.play(state.narratorMode
+        ? [
+            for (final action in actions)
+              if (action is! SpeakCue) action,
+          ]
+        : actions);
   }
 
   @override

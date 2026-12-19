@@ -1486,6 +1486,13 @@ class AppLocalizationsFr extends AppLocalizations {
       'Si activé, l\'annonce de chaque mort précise comment le joueur est mort (dévoré par les Loups-Garous, empoisonné par la Sorcière...). Sinon, seuls son nom et son rôle sont révélés.';
 
   @override
+  String get settingNarratorShowScriptLabel => 'Phrases à dire';
+
+  @override
+  String get settingNarratorShowScriptDescription =>
+      'Si activé, les écrans d\'une partie avec narrateur affichent aussi les phrases à dire à voix haute (« La Voyante se réveille. »...). Désactivé par défaut : le narrateur sait ce qu\'il fait.';
+
+  @override
   String get settingCategoryNight => 'Nuit et annonces';
 
   @override
@@ -1502,6 +1509,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get settingCategoryOtherRoles => 'Autres rôles';
+
+  @override
+  String get settingCategoryNarrator => 'Partie avec narrateur';
 
   @override
   String get settingsInGameNotice =>
@@ -1660,5 +1670,180 @@ class AppLocalizationsFr extends AppLocalizations {
       zero: 'aucune carte',
     );
     return '$_temp0';
+  }
+
+  @override
+  String get narratorGameButton => 'Partie avec narrateur';
+
+  @override
+  String get narratorGameTitle => 'Partie avec narrateur';
+
+  @override
+  String get narratorModeExplanation =>
+      'Une personne mène la partie sans jouer et garde le téléphone : il lui indique chaque étape, retient la carte de chaque joueur et permet de jouer un vrai Cupidon. Ne compte ici que les joueurs, sans le narrateur.';
+
+  @override
+  String get narratorPlayerNamesInstruction =>
+      'Entre le prénom de chaque joueur, sans le narrateur, dans l\'ordre où ils sont assis autour de la table.';
+
+  @override
+  String get narratorRecordCardsButton => 'Noter les cartes';
+
+  @override
+  String get narratorCardsTitle => 'Cartes des joueurs';
+
+  @override
+  String get narratorCardsInstruction =>
+      'Distribue les cartes, puis note celle de chaque joueur en touchant son prénom. Sans cartes, le téléphone peut les tirer au sort.';
+
+  @override
+  String narratorCardsProgress(int done, int total) {
+    return '$done / $total cartes notées';
+  }
+
+  @override
+  String get narratorCardsChoose => 'Choisir sa carte';
+
+  @override
+  String get narratorCardsDrawButton => 'Tirer au sort';
+
+  @override
+  String get narratorCardsClearTooltip => 'Effacer toutes les cartes';
+
+  @override
+  String get narratorCardsTableHint =>
+      'Les 2 cartes qui restent iront au centre de la table, pour le Voleur.';
+
+  @override
+  String narratorCardsTableCards(String cards) {
+    return 'Au centre de la table : $cards';
+  }
+
+  @override
+  String narratorCardsPickerTitle(String name) {
+    return 'Carte de $name';
+  }
+
+  @override
+  String narratorCardsLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count restantes',
+      one: '1 restante',
+      zero: 'Plus aucune',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get narratorCardsRemoveCard => 'Retirer sa carte';
+
+  @override
+  String get narratorStartGameButton => 'Commencer la partie';
+
+  @override
+  String get narratorRevealOnPhoneButton =>
+      'Montrer à chacun son rôle sur le téléphone';
+
+  @override
+  String get narratorHandBackTitle => 'Rends le téléphone au narrateur';
+
+  @override
+  String get narratorHandBackBody =>
+      'Tout le monde connaît son rôle. Désormais, seul le narrateur regarde l\'écran.';
+
+  @override
+  String get narratorHandBackConfirmButton => 'Je suis le narrateur';
+
+  @override
+  String get narratorStartNightButton => 'Commencer la nuit';
+
+  @override
+  String get narratorPlayersIntro =>
+      'Rien que pour le narrateur : la carte de chaque joueur, dans l\'ordre de la table, et ce que le village ignore encore.';
+
+  @override
+  String narratorShowTo(String name) {
+    return 'À montrer à : $name';
+  }
+
+  @override
+  String get narratorNobody => 'Personne : ce rôle est mort ou hors jeu.';
+
+  @override
+  String get narratorSayLabel => 'À dire';
+
+  @override
+  String narratorQuote(String line) {
+    return '« $line »';
+  }
+
+  @override
+  String narratorConcernedPlayers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Joueurs concernés',
+      one: 'Joueur concerné',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get narratorNightIntroInstruction =>
+      'Demande à tout le village de fermer les yeux, puis continue.';
+
+  @override
+  String get narratorLoversScript =>
+      'Je vais toucher l\'épaule des deux Amoureux. Ouvrez les yeux, reconnaissez-vous, puis rendormez-vous.';
+
+  @override
+  String get narratorLoversInstruction =>
+      'Touche l\'épaule des deux Amoureux ci-dessous. Attends qu\'ils se soient reconnus et rendormis.';
+
+  @override
+  String get narratorLoversDoneButton => 'Les Amoureux se sont rendormis';
+
+  @override
+  String get narratorFakeTurnInstruction =>
+      'Appelle-le quand même, pour que personne ne devine qu\'il n\'a plus rien à faire. Laisse passer quelques secondes avant de le rendormir.';
+
+  @override
+  String get narratorBadgeDead => 'Mort';
+
+  @override
+  String get narratorBadgeMayor => 'Maire';
+
+  @override
+  String narratorBadgeLover(String name) {
+    return 'Amoureux de $name';
+  }
+
+  @override
+  String get narratorBadgeInfected => 'Infecté';
+
+  @override
+  String narratorBadgeWildChildModel(String name) {
+    return 'Modèle de $name';
+  }
+
+  @override
+  String get narratorBadgeProtected => 'Dernier protégé du Salvateur';
+
+  @override
+  String get narratorBadgeCursed => 'Maudit par le Corbeau';
+
+  @override
+  String get narratorBadgeNoVote => 'Ne vote plus';
+
+  @override
+  String narratorFormerRole(String role) {
+    return 'ex-$role';
+  }
+
+  @override
+  String narratorCardLabel(String role) {
+    return 'carte : $role';
   }
 }

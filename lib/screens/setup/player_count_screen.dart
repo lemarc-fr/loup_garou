@@ -31,7 +31,11 @@ class _PlayerCountScreenState extends State<PlayerCountScreen> {
     final loc = AppLocalizations.of(context)!;
 
     return Scaffold(
-      appBar: AppBar(title: FitWordsText(loc.newGameTitle, maxLines: 1, minScale: 0.5)),
+      appBar: AppBar(
+          title: FitWordsText(
+              gp.draftNarratorMode ? loc.narratorGameTitle : loc.newGameTitle,
+              maxLines: 1,
+              minScale: 0.5)),
       body: SafeArea(
         child: Padding(
           padding: EdgeInsets.all(screenGutter(context)),
@@ -50,6 +54,30 @@ class _PlayerCountScreenState extends State<PlayerCountScreen> {
                           color: AppColors.moonlight.withValues(alpha: 0.7)),
                       textAlign: TextAlign.center,
                     ),
+                    if (gp.draftNarratorMode) ...[
+                      const SizedBox(height: 20),
+                      Container(
+                        padding: const EdgeInsets.all(14),
+                        decoration: BoxDecoration(
+                          color: AppColors.lantern.withValues(alpha: 0.12),
+                          borderRadius: BorderRadius.circular(14),
+                          border: Border.all(
+                              color: AppColors.lantern.withValues(alpha: 0.45)),
+                        ),
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Icon(Icons.record_voice_over,
+                                color: context.readableIcon(AppColors.lantern)),
+                            const SizedBox(width: 12),
+                            Expanded(
+                              child: Text(loc.narratorModeExplanation,
+                                  style: theme.textTheme.bodyMedium),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
                     const SizedBox(height: 40),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,

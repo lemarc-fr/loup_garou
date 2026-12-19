@@ -122,6 +122,12 @@ class GameState {
   /// [GameSettingDefinition.liveInGame] y sont reportées ensuite.
   final GameSettings settings;
 
+  /// Partie menée par un narrateur humain, présent dans la pièce : il garde
+  /// le téléphone, qui lui indique chaque étape et retient la carte de
+  /// chaque joueur. Le téléphone ne passe plus de main en main (voir
+  /// GameProvider.narratorInGame).
+  final bool narratorMode;
+
   /// Nombre de changements de réglages faits pendant la partie (affiché
   /// en haut de l'écran des réglages).
   int settingsChangeCount = 0;
@@ -214,6 +220,7 @@ class GameState {
     required this.players,
     required this.settings,
     this.phase = GamePhase.roleReveal,
+    this.narratorMode = false,
   });
 
   Player byId(String id) => players.firstWhere((p) => p.id == id);

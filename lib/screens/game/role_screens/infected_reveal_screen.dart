@@ -48,6 +48,8 @@ class _InfectedRevealContent extends StatelessWidget {
       title: loc.infectedRevealTitle,
       accent: AppColors.blood,
       scrollable: true,
+      // Avec narrateur : il montre l'infection au joueur infecté.
+      showTo: player.name,
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
