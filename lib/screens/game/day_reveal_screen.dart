@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:thiercelieux/l10n/app_localizations.dart';
 import '../../models/game_state.dart';
 import 'package:thiercelieux/l10n/upcoming_step_localizations.dart';

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../theme/app_theme.dart';
 
 /// Camp d'appartenance d'un rôle. Les Amoureux ne sont pas un camp à part :

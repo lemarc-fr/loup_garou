@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Une colonne qui occupe toute la hauteur disponible quand son contenu y
 /// tient — les enfants sont alors répartis selon [mainAxisAlignment]

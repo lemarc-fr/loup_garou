@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Fait entrer en douceur chaque nouvel écran de la partie : fondu et léger
 /// glissement vers le haut.

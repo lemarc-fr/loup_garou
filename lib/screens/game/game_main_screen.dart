@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:thiercelieux/screens/game/role_screens/enfant_sauvage_check_screen.dart';
 import 'package:thiercelieux/screens/game/role_screens/enfant_sauvage_reveal_screen.dart';

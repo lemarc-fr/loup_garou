@@ -18,7 +18,7 @@ imported by the app; unused ones are removed.
 
 | Package | Why it is needed | Used in |
 |---|---|---|
-| `flutter_localizations` (SDK) | French / English translations of Flutter's own widgets (buttons, dialogs…). Our texts come from `lib/l10n/*.arb`. | `lib/l10n/app_localizations.dart` (generated) |
+| `material_ui` | Material widgets (buttons, cards, dialogs…), formerly `package:flutter/material.dart`, which Flutter now marks as deprecated. Also brings the French / English translations of these widgets; our own texts come from `lib/l10n/*.arb`. | almost everywhere, and `lib/l10n/app_localizations.dart` (generated) |
 | `flutter_svg` | Draws `.svg` images (the howling wolf, `assets/images/wolf_howling.svg`). Flutter cannot show SVG on its own. | `lib/widgets/night_scene.dart` |
 | `provider` | Shares the game state (`GameProvider`) and the settings (`SettingsProvider`) with every screen, and rebuilds screens when they change. | almost everywhere |
 | `shared_preferences` | Saves small data on the phone: settings, language and player statistics. | `lib/services/storage_service.dart` |
@@ -57,11 +57,10 @@ flutter analyze && flutter test        # check nothing broke
 used by our packages, e.g. `xml`, `test_api`). Their version is chosen by the
 Flutter SDK or by another package: nothing to do on our side.
 
-**google_fonts 9 note:** `GoogleFonts.xxxTextTheme()` now returns a
-`TextTheme` from the new `material_ui` package, which Flutter's own
-`ThemeData` does not accept. `lib/theme/app_theme.dart` therefore builds the
-Work Sans `TextTheme` itself (`_workSansTextTheme`). Individual styles
-(`GoogleFonts.cinzel(...)`) are not affected.
+**material_ui note:** import `package:material_ui/material_ui.dart`, never
+`package:flutter/material.dart`. The two define separate classes with the
+same names (`ThemeData`, `TextTheme`…): `google_fonts` 9, for one, returns
+`material_ui` types, which the old Flutter classes do not accept.
 
 ## Android build settings
 

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Un texte qui ne coupe jamais un mot en plein milieu.
 ///

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Bouton qui se valide tout seul au bout de [duration] : une barre
 /// estompée remplit le bouton de gauche à droite pendant le compte à

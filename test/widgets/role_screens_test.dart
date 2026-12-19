@@ -1,6 +1,6 @@
 import 'dart:math';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:thiercelieux/l10n/role_localizations.dart';
 import 'package:thiercelieux/models/game_state.dart';

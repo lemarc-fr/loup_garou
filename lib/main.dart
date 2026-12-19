@@ -1,5 +1,5 @@
 import 'package:flutter/foundation.dart' show LicenseRegistry, LicenseEntryWithLineBreaks;
-import 'package:flutter/material.dart' show MaterialApp, MediaQuery, StatelessWidget, BuildContext, runApp, Widget, Locale, WidgetsFlutterBinding;
+import 'package:material_ui/material_ui.dart' show MaterialApp, MediaQuery, StatelessWidget, BuildContext, runApp, Widget, Locale, WidgetsFlutterBinding;
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:google_fonts/google_fonts.dart' show GoogleFonts;
 import 'package:thiercelieux/l10n/app_localizations.dart';
