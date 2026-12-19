@@ -6,31 +6,18 @@ version: 3.0.0
 environment:
   sdk: '>=3.4.0 <4.0.0'
 
-# Pourquoi chaque package : voir README.md.
 dependencies:
   flutter:
     sdk: flutter
   flutter_localizations:
     sdk: flutter
-  flutter_svg: ^2.3.0
-
-  # State management — simple et robuste pour une machine à états de partie
-  provider: ^6.1.5+1
-
-  # Persistance locale des statistiques joueurs (léger, pas besoin de SQL)
-  shared_preferences: ^2.5.6
-
-  # Typographie (thème "veillée nocturne")
-  google_fonts: ^9.0.0
-
-  # Identifiants uniques pour joueurs / parties
-  uuid: ^4.6.0
-
-  # Requis par le code de traduction généré (lib/l10n)
-  intl: ^0.20.3
-
-  # Son de la nuit : fichiers audio (voix, musique d'ambiance, bruitages)
-  audioplayers: ^6.8.1
+  flutter_svg: 2.5.1
+  provider: ^6.1.5+1   # State management — simple et robuste pour une machine à états de partie
+  shared_preferences: ^2.5.6   # Persistance locale des statistiques joueurs (léger, pas besoin de SQL)
+  google_fonts: ^9.0.0  # Typographie (thème "veillée nocturne")
+  uuid: ^4.6.0  # Identifiants uniques pour joueurs / parties
+  intl: ^0.20.3  # Requis par le code de traduction généré (lib/l10n)
+  audioplayers: ^6.8.1  # Son de la nuit : fichiers audio (voix, musique d'ambiance, bruitages)
 
   # Pistes audio plus récentes que celles embarquées : téléchargées au
   # démarrage depuis GitHub (voir lib/services/audio_updates.dart), gardées
@@ -45,8 +32,7 @@ dev_dependencies:
   flutter_lints: ^6.0.0
   integration_test:
     sdk: flutter
-  # Reçoit les captures d'écran de integration_test/screenshots_test.dart
-  flutter_driver:
+  flutter_driver:  # Reçoit les captures d'écran de integration_test/screenshots_test.dart
     sdk: flutter
   flutter_launcher_icons: ^0.14.4
 
