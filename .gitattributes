@@ -1,0 +1,4 @@
+# Le manifeste audio est comparé octet par octet à celui que génère
+# tool/audio/update_manifest.dart (test/services/audio_manifest_test.dart) :
+# toujours en LF, même extrait sous Windows avec core.autocrlf.
+assets/audio/manifest.json text eol=lf
