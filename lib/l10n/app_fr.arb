@@ -2087,5 +2087,14 @@
   "gameEventNone": "Aucun mort, aucune élection.",
   "@gameEventNone": {
     "description": "Résumé : round sans événement."
+  },
+  "roleSelectionCampCardCount": "{count, plural, =0{aucune carte} =1{1 carte} other{{count} cartes}}",
+  "@roleSelectionCampCardCount": {
+    "description": "Répartition des rôles : nombre de cartes choisies dans un camp, en en-tête de sa carte",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }

@@ -133,7 +133,8 @@ class UiGameDriver {
       await tester.drag(roleList, const Offset(0, 20000));
       await tester.pumpAndSettle();
       await tester.scrollUntilVisible(title, 120, scrollable: roleList);
-      final card = find.ancestor(of: title, matching: find.byType(Card));
+      // Une carte par camp : on vise la ligne du rôle.
+      final card = find.byKey(ValueKey('roleCount-${role.name}'));
       while (current != target) {
         await tap(find.descendant(
             of: card,

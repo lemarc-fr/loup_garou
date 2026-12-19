@@ -78,8 +78,7 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -87,9 +86,7 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
     delegate,
-    GlobalMaterialLocalizations.delegate,
-    GlobalCupertinoLocalizations.delegate,
-    GlobalWidgetsLocalizations.delegate,
+    ...GlobalMaterialLocalizations.delegates,
   ];
 
   /// A list of this localizations delegate's supported locales.
@@ -2833,6 +2830,12 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Aucun mort, aucune élection.'**
   String get gameEventNone;
+
+  /// Répartition des rôles : nombre de cartes choisies dans un camp, en en-tête de sa carte
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =0{aucune carte} =1{1 carte} other{{count} cartes}}'**
+  String roleSelectionCampCardCount(int count);
 }
 
 class _AppLocalizationsDelegate

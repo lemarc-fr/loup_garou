@@ -1649,4 +1649,16 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get gameEventNone => 'Aucun mort, aucune élection.';
+
+  @override
+  String roleSelectionCampCardCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count cartes',
+      one: '1 carte',
+      zero: 'aucune carte',
+    );
+    return '$_temp0';
+  }
 }
