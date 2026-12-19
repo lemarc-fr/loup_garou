@@ -232,7 +232,7 @@ const Map<RoleId, RoleInfo> kRoleCatalog = {
   RoleId.jugeBegue: RoleInfo(
     id: RoleId.jugeBegue,
     camp: Camp.village,
-    imageAsset: 'assets/images/roles/juge.png"',
+    imageAsset: 'assets/images/roles/juge.png',
     fallbackIcon: Icons.gavel,
     accent: AppColors.forest,
     actsAtNight: false,
