@@ -3,6 +3,7 @@ name: Build Web
 on:
   workflow_dispatch:
   push:
+    branches: [main]
 
 env:
   FLUTTER_VERSION: 3.47.7
@@ -25,18 +26,10 @@ jobs:
       - run: flutter pub get
       - run: flutter build web --release --wasm
 
-      # SSH + envoi des artifacts
-      - name: Setup SSH
-        run: |
-          mkdir -p ~/.ssh
-          echo "${{ secrets.PRIVATE_SSH_KEY }}" > ~/.ssh/id_rsa
-          chmod 600 ~/.ssh/id_rsa
-          ssh-keyscan -p 18005 lemarc.fr >> ~/.ssh/known_hosts
-
-      - name: Send artifacts to server
-        run: |
-          ssh -p 18005 web@lemarc.fr "rm -rf /srv/web/loup_garou/*"
-          ssh -p 18005 web@lemarc.fr "mkdir -p /srv/web/loup_garou"
-
-          scp -r -P 18005 build/web/. \
-            web@lemarc.fr:/srv/web/loup_garou/
+      # Envoi vers Cloudflare Pages (en-têtes HTTP : web/_headers)
+      - name: Deploy to Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy build/web --project-name=loup-garou --branch=main

@@ -1,0 +1,7 @@
+# En-têtes HTTP de Cloudflare Pages (copié dans build/web par Flutter).
+# Isolation cross-origin : permet au rendu WebAssembly de Flutter (skwasm)
+# d'utiliser plusieurs threads.
+/*
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Embedder-Policy: require-corp
+  X-Content-Type-Options: nosniff
